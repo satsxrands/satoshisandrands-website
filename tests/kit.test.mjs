@@ -64,3 +64,28 @@ test('tampered, foreign-key or junk tokens are refused', () => {
 test('a short signing secret is rejected loudly when sealing', () => {
   assert.throws(() => sealToken('a@example.co.za', 0, 'short'));
 });
+
+import { confirmationEmail, EMAIL_LOGO_PATH } from '../src/lib/kitEmail.ts';
+const LINK = 'https://satoshisandrands.com/crypto-tax-kit/confirm#t=abc_DEF-123';
+const mail = confirmationEmail(LINK, 'https://satoshisandrands.com');
+test('confirmation email is branded: dark ground, gold, absolute logo URL with alt text', () => {
+  assert.ok(mail.html.includes('background:#0D0D0D'));
+  assert.ok(mail.html.includes('#F5A623'));
+  assert.ok(mail.html.includes(`src="https://satoshisandrands.com${EMAIL_LOGO_PATH}"`));
+  assert.ok(/<img [^>]*alt="Satoshis &amp; Rands"/.test(mail.html));
+});
+test('confirmation email carries no other product palette', () => {
+  for (const foreign of ['#872c26', '#f9faf8', '#002045', '#f8bc4b', '#f4f6f8', '#2e6b52', '#0d100e', '#7c3aed', '#0a0a0b']) {
+    assert.ok(!mail.html.toLowerCase().includes(foreign), foreign);
+  }
+});
+test('confirmation email: link in button and fallback, ASCII-only HTML, no dashes', () => {
+  assert.equal(mail.html.split(`href="${LINK}"`).length - 1, 2);
+  assert.ok(mail.text.includes(LINK));
+  assert.deepEqual([...mail.html].filter(c => c.charCodeAt(0) > 127), []);
+  for (const s of [mail.html, mail.text, mail.subject]) assert.ok(!/[–—]|&mdash;|&ndash;/.test(s));
+});
+test('a hostile link cannot break out of the href', () => {
+  const m = confirmationEmail('https://x/#t="><script>alert(1)</script>', 'https://satoshisandrands.com');
+  assert.ok(!m.html.includes('<script>'));
+});

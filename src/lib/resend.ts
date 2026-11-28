@@ -17,11 +17,3 @@ export async function resendPost(path: string, key: string, body: unknown) {
 export function escapeHtml(s: string) {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
-
-/** Paragraphs to simple, safe email HTML; https URLs become links. */
-export function emailHtml(lines: string[]) {
-  return lines
-    .map((l) => escapeHtml(l).replace(/(https:\/\/[^\s<]+)/g, '<a href="$1">$1</a>'))
-    .map((l) => `<p style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#141414">${l}</p>`)
-    .join("");
-}

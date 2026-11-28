@@ -3,11 +3,11 @@ import { stripDashes } from "./signup.ts";
 import { escapeHtml } from "./resend.ts";
 
 // The double opt-in confirmation email (Trimm, 2026-11-28): white body, an
-// orange #F5A623 header bar carrying the Satoshis & Rands logo, plain text
+// orange #F5A623 header bar carrying the dark-ink Satoshis & Rands lockup (mark + wordmark), plain text
 // below. Tables and inline styles only. Every piece of information is also
 // in text, because many clients block images.
 
-export const EMAIL_LOGO_PATH = "/email/satslogo-144.png";
+export const EMAIL_LOGO_PATH = "/email/lockup-dark-480.png";
 
 const C = { white: "#FFFFFF", gold: "#F5A623", ink: "#141414", muted: "#666666", rule: "#E5E5E5" };
 const SANS = "Arial,Helvetica,sans-serif";
@@ -37,11 +37,7 @@ export function confirmationEmail(link: string, siteUrl: string) {
 <body style="margin:0;padding:0;background:${C.white}">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.white}"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;background:${C.white}">
-<tr><td style="background:${C.gold};padding:14px 20px">
-<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
-<td style="padding-right:12px;vertical-align:middle"><img src="${logo}" width="48" height="49" alt="Satoshis &amp; Rands" style="display:block;border:0;width:48px;height:auto;max-width:100%"></td>
-<td style="vertical-align:middle;font-family:${SANS};font-size:20px;letter-spacing:1px;color:${C.ink};font-weight:bold">SATOSHIS &amp; RANDS</td>
-</tr></table></td></tr>
+<tr><td style="background:${C.gold};padding:14px 20px"><img src="${logo}" width="220" height="63" alt="Satoshis &amp; Rands" style="display:block;border:0;width:220px;height:auto;max-width:100%"></td></tr>
 <tr><td style="padding:28px 20px 8px">
 ${p(intro)}
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 20px"><tr><td style="background:${C.gold};border-radius:6px">

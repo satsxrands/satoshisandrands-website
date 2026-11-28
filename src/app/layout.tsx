@@ -60,7 +60,7 @@ const nunito = Nunito({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://satoshisandrands.com"),
-  title: "SatoshisAndRands — Crypto Tax Tools for Mzansi",
+  title: "Satoshis & Rands: Crypto Tax Tools for Mzansi",
   description:
     "Free crypto tax tools for South Africans. CGT Calculator, Trader/Investor Classifier, and CARF Record Checklist. No signup. Financial inputs stay in your browser.",
   verification: {
@@ -78,16 +78,17 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
       { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
       { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
-      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
-      { url: "/favicon.ico", sizes: "any" },
     ],
     apple: "/apple-touch-icon.png",
   },
   manifest: "/manifest.json",
   openGraph: {
-    title: "SatoshisAndRands — Crypto Tax Tools for Mzansi",
+    title: "Satoshis & Rands: Crypto Tax Tools for Mzansi",
     description: "Free crypto tax tools for South African crypto holders. CGT Calculator, Trader Classifier, CARF Checker. No signup. Financial inputs stay in your browser.",
     siteName: "SatoshisAndRands",
     url: "https://satoshisandrands.com",
@@ -96,12 +97,12 @@ export const metadata: Metadata = {
       url: "/og-image.png",
       width: 1200,
       height: 630,
-      alt: "SatoshisAndRands — Crypto in Rands. Tax in Plain English.",
+      alt: "Satoshis & Rands: Crypto in rands. Tax in plain English.",
     }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "SatoshisAndRands — Crypto Tax Tools for Mzansi",
+    title: "Satoshis & Rands: Crypto Tax Tools for Mzansi",
     description: "Free crypto tax tools for South African crypto holders. No signup. Financial inputs stay in your browser.",
     images: ["/og-image.png"],
   },

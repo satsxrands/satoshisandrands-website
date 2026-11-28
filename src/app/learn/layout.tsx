@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://satoshisandrands.com/learn" },
   title: "Learn — Crypto & Tax Education — SatoshisAndRands",
   description:
     "Free guides on Bitcoin, wallet security, Ethereum, South African crypto tax, DCA, grid trading, and avoiding scams.",

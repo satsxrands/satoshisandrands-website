@@ -1,7 +1,7 @@
 import TopNav from "@/components/TopNav";
 import Sidebar from "@/components/Sidebar";
 import Breadcrumb from "@/components/Breadcrumb";
-import MobileMenu from "@/components/MobileMenu";
+import { SiteFooter } from "@/components/SiteFooter";
 
 export default function TaxToolsLayout({
   children,
@@ -11,7 +11,6 @@ export default function TaxToolsLayout({
   return (
     <>
       <TopNav />
-      <MobileMenu />
       {/* Fixed app shell below the nav */}
       <div
         style={{
@@ -41,12 +40,14 @@ export default function TaxToolsLayout({
             style={{
               flex: 1,
               overflowY: "auto",
+              background: "radial-gradient(ellipse at top right, rgba(224,122,44,0.045), transparent 60%), var(--bg)",
               display: "flex",
               flexDirection: "column",
             }}
           >
             {children}
 
+            <SiteFooter />
             {/* Footer */}
             <footer
               style={{

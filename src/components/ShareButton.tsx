@@ -1,5 +1,6 @@
 'use client';
 
+import { trackAction } from '@/lib/analytics';
 import { useState, useRef, useEffect } from 'react';
 
 interface ShareButtonProps {
@@ -13,7 +14,7 @@ export function ShareButton({ title, slug, url: providedUrl }: ShareButtonProps)
   const [copied, setCopied] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
-  const url = providedUrl || (typeof window !== 'undefined' ? `${window.location.origin}/blog/${slug}` : `https://satoshisandrands.com/blog/${slug}`);
+  const url = providedUrl || `https://satoshisandrands.com/blog/${slug}`;
   const encodedUrl = encodeURIComponent(url);
   const encodedTitle = encodeURIComponent(title);
 
@@ -35,6 +36,7 @@ export function ShareButton({ title, slug, url: providedUrl }: ShareButtonProps)
     try {
       await navigator.clipboard.writeText(url);
       setCopied(true);
+      trackAction("outbound_share","share");
       setTimeout(() => setCopied(false), 2000);
     } catch {
       console.error('Failed to copy');
@@ -78,7 +80,7 @@ export function ShareButton({ title, slug, url: providedUrl }: ShareButtonProps)
         }}
         onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--gold)')}
         onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--muted)')}
-        title="Share article"
+        title="Share article" aria-label="Share article" aria-expanded={isOpen}
       >
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
           <path d="M2 9.5v3.5c0 .55.45 1 1 1h10c.55 0 1-.45 1-1v-3.5M5 7l3-3 3 3M8 2v7" />
@@ -107,7 +109,7 @@ export function ShareButton({ title, slug, url: providedUrl }: ShareButtonProps)
               href={option.url}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => setIsOpen(false)}
+              onClick={() => {setIsOpen(false);trackAction("outbound_share","share");}}
               style={{
                 display: 'flex',
                 alignItems: 'center',

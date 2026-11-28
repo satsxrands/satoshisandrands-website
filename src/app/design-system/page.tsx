@@ -82,7 +82,7 @@ export default function DesignSystemPreview() {
           <ToolCard href="/tax-tools/classifier" icon={<ClassifierIcon size={32} />} accent="var(--gold)" title="TRADER CLASSIFIER" desc="5-question quiz: SARS investor vs trader." />
           <ToolCard href="/tax-tools/carf" icon={<CarfIcon size={32} />} accent="var(--red)" title="CARD CHECKER" desc="CARF compliance risk check." />
           <ToolCard href="/market" icon={<CgtIcon size={32} />} accent="var(--accent-blue)" title="LIVE MARKET DATA" desc="BTC/ZAR, ETH/ZAR, SOL — live." />
-          <ToolCard href="/news" icon={<NewsIcon size={32} />} accent="var(--green)" title="SA CRYPTO NEWS" desc="Sentiment-scored headlines." />
+          <ToolCard href="/news" icon={<NewsIcon size={32} />} accent="var(--green)" title="SA CRYPTO NEWS" desc="Published source headlines with clear dates." />
         </div>
       </section>
       <section id="nav" style={{ marginTop: 48 }}>Primary nav — placeholder</section>
@@ -108,7 +108,7 @@ export default function DesignSystemPreview() {
               <ToolCard href="/tax-tools/classifier" icon={<ClassifierIcon size={32} />} accent="var(--gold)" title="TRADER CLASSIFIER" desc="5-question quiz: SARS investor vs trader." />
               <ToolCard href="/tax-tools/carf" icon={<CarfIcon size={32} />} accent="var(--red)" title="CARD CHECKER" desc="CARF compliance risk check." />
               <ToolCard href="/market" icon={<CgtIcon size={32} />} accent="var(--accent-blue)" title="LIVE MARKET DATA" desc="BTC/ZAR, ETH/ZAR, SOL — live." />
-              <ToolCard href="/news" icon={<NewsIcon size={32} />} accent="var(--green)" title="SA CRYPTO NEWS" desc="Sentiment-scored headlines." />
+              <ToolCard href="/news" icon={<NewsIcon size={32} />} accent="var(--green)" title="SA CRYPTO NEWS" desc="Published source headlines with clear dates." />
             </div>
           </div>
           <div style={{ padding: "64px 32px", background: "var(--bg)" }}>

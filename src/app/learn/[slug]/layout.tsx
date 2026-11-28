@@ -7,16 +7,16 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const module = getModuleBySlug(slug);
+  const learningModule = getModuleBySlug(slug);
 
-  if (!module) {
+  if (!learningModule) {
     return {
       title: "Module Not Found — SatoshisAndRands",
     };
   }
 
-  const title = `${module.title} — Learn — SatoshisAndRands`;
-  const description = module.description;
+  const title = `${learningModule.title} — Learn — SatoshisAndRands`;
+  const description = learningModule.description;
 
   return {
     title,
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           url: "/og-image.png",
           width: 1200,
           height: 630,
-          alt: module.title,
+          alt: learningModule.title,
         },
       ],
     },

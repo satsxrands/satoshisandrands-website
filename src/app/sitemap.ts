@@ -2,35 +2,77 @@ import type { MetadataRoute } from "next";
 import { articles } from "@/content/blog/articles";
 import { modules } from "@/content/learn/modules";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://satoshisandrands.com";
+// lastModified has to mean something.
+//
+// Every static route here previously carried `new Date()`, which stamps them
+// all with the build time: ten URLs claiming they changed at the same
+// millisecond, and then claiming it again on the next deploy whether or not a
+// word had changed. A crawler that checks a few of those and finds nothing new
+// learns to discount the field for the whole site — which costs exactly the
+// pages where a real change date would have helped.
+//
+// So: derive it where a real date exists, and omit it where none does. An
+// absent lastmod is ignored; a wrong one is worse than ignored.
 
+const base = "https://satoshisandrands.com";
+
+/**
+ * Newest of a set of dates, or undefined if the set is empty. Accepts both
+ * shapes the content files use: `articles[].date` is an ISO string,
+ * `modules[].publishedAt` is a Date.
+ */
+function newest(dates: Array<string | Date>): Date | undefined {
+  let latest: number | undefined;
+  for (const d of dates) {
+    const t = new Date(d).getTime();
+    if (!Number.isNaN(t) && (latest === undefined || t > latest)) latest = t;
+  }
+  return latest === undefined ? undefined : new Date(latest);
+}
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const newestArticle = newest(articles.map((a) => a.updatedAt ?? a.date));
+  const newestModule = newest(modules.map((m) => m.updatedAt ?? m.publishedAt));
+
+  // Live snapshots change independently of builds; do not stamp them with build time.
+  const liveRoutes: MetadataRoute.Sitemap = [
+    { url: `${base}/market`, changeFrequency: "hourly", priority: 0.7 },
+    { url: `${base}/news`, changeFrequency: "hourly", priority: 0.6 },
+  ];
+
+  // Index pages change when their content changes, so they inherit the newest
+  // item they list.
+  const indexRoutes: MetadataRoute.Sitemap = [
+    { url: `${base}/blog`, lastModified: newestArticle, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${base}/learn`, lastModified: newestModule, changeFrequency: "weekly", priority: 0.8 },
+  ];
+
+  // Hand-written pages. No content file carries a date for them, so no date is
+  // asserted — deliberately, not by omission.
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: base, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },
-    { url: `${base}/tax-tools`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
-    { url: `${base}/tax-tools/cgt`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-    { url: `${base}/tax-tools/classifier`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-    { url: `${base}/tax-tools/carf`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-    { url: `${base}/market`, lastModified: new Date(), changeFrequency: "hourly", priority: 0.7 },
-    { url: `${base}/blog`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.8 },
-    { url: `${base}/news`, lastModified: new Date(), changeFrequency: "hourly", priority: 0.6 },
-    { url: `${base}/learn`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.8 },
-    { url: `${base}/learn/glossary`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.8 },
+    { url: base, changeFrequency: "weekly", priority: 1 },
+    { url: `${base}/tax-tools`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${base}/crypto-tax-kit`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${base}/tax-tools/cgt`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${base}/tax-tools/classifier`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${base}/tax-tools/carf`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${base}/learn/glossary`, changeFrequency: "weekly", priority: 0.8 },
   ];
 
   const blogRoutes: MetadataRoute.Sitemap = articles.map((article) => ({
     url: `${base}/blog/${article.slug}`,
-    lastModified: new Date(article.date),
+    lastModified: new Date(article.updatedAt ?? article.date),
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));
 
   const learnRoutes: MetadataRoute.Sitemap = modules.map((module) => ({
     url: `${base}/learn/${module.slug}`,
-    lastModified: new Date(module.publishedAt),
+    lastModified: new Date(module.updatedAt ?? module.publishedAt),
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...blogRoutes, ...learnRoutes];
+  const informationRoutes: MetadataRoute.Sitemap = ["about","contact","privacy","methodology","series/coffee-x-crypto"].map(path=>({url:`${base}/${path}`}));
+  return [...informationRoutes,...staticRoutes, ...indexRoutes, ...liveRoutes, ...blogRoutes, ...learnRoutes];
 }

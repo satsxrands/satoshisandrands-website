@@ -18,15 +18,15 @@ export function GET() {
 
   const body = `# SatoshisAndRands
 
-> South Africa's free crypto education and tax-tools platform. CGT calculator, trader/investor classifier, CARF compliance checker, and plain-English guides — all built for SARS rules and the SA market.
+> South Africa's free crypto education and tax-tools platform. CGT calculator, trader/investor classifier, CARF record-readiness checklist, and plain-English guides — all built for SARS rules and the SA market.
 
 This file follows the llms.txt convention (https://llmstxt.org/). It points AI assistants to the canonical, citable resources on this site.
 
 ## Tax tools
 
 - [CGT Calculator](${base}/tax-tools/cgt): Calculate capital gains tax on crypto using SARS 2026/27 brackets. Investor and trader paths.
-- [Trader vs Investor Classifier](${base}/tax-tools/classifier): 5-question quiz to determine whether SARS will treat you as an investor (CGT) or a trader (income tax).
-- [CARF Compliance Checker](${base}/tax-tools/carf): Check your CARF compliance risk. South African exchanges report to SARS — find out where you stand.
+- [Trader vs Investor Classifier](${base}/tax-tools/classifier): 5-question educational guide to capital versus revenue indicators, not a SARS ruling.
+- [CARF Record Checklist](${base}/tax-tools/carf): Review record readiness and CARF reporting dates, not audit probability.
 
 ## Guides (blog)
 
@@ -38,8 +38,14 @@ ${learnLines}
 
 ## Live data
 
-- [SA Crypto News](${base}/news): Live crypto news with South African relevance, refreshed every 15 minutes. Sentiment-scored headlines.
+- [SA Crypto News](${base}/news): Live crypto news with South African relevance, refreshed every 15 minutes. Published source headlines with clear dates.
 - [Market Data](${base}/market): BTC/ZAR, ETH/ZAR, SOL, XRP, BNB. Live prices refreshed every 60 seconds.
+
+## Publisher and learning series
+
+- [About](${base}/about): Publisher profile.
+- [Methodology](${base}/methodology): Calculation assumptions, editorial sources and corrections.
+- [Coffee × Crypto](${base}/series/coffee-x-crypto): Continue short social lessons.
 
 ## Optional
 
@@ -49,7 +55,7 @@ ${learnLines}
 
 - Jurisdiction: South Africa (SARS, FSCA, FIC, CARF).
 - Tax year referenced: 2026/27.
-- All tools run client-side. No accounts. No data stored.
+- All tools run client-side. No accounts. Financial inputs stay in your browser.
 - Content is educational, not financial or tax advice. Users should consult a registered SA tax practitioner.
 `;
 

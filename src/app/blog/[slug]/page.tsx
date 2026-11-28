@@ -1,3 +1,4 @@
+import { PageIntro } from "@/components/brand/PageIntro";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -17,6 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `${article.title} — SatoshisAndRands`,
     description: article.excerpt,
+    alternates: { canonical: `https://satoshisandrands.com/blog/${slug}` },
     openGraph: {
       title: article.title,
       description: article.excerpt,
@@ -47,7 +49,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     headline: article.title,
     description: article.excerpt,
     datePublished: article.date,
-    dateModified: article.date,
+    dateModified: article.updatedAt ?? article.date,
     author: { "@type": "Organization", name: "SatoshisAndRands", url: "https://satoshisandrands.com" },
     publisher: {
       "@type": "Organization",
@@ -100,7 +102,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         </div>
 
         {/* Article header */}
-        <div style={{ marginBottom: 36 }}>
+        <PageIntro eyebrow="Guides / Plain English">
           <span style={{ fontFamily: "var(--font-nunito), sans-serif", fontSize: 10, fontWeight: 900, letterSpacing: "0.1em", textTransform: "uppercase", color, background: `${color}18`, border: `1px solid ${color}33`, padding: "3px 10px", borderRadius: 20, display: "inline-block", marginBottom: 16 }}>
             {article.category}
           </span>
@@ -122,10 +124,11 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             </div>
             <ShareButton title={article.title} slug={article.slug} />
           </div>
-        </div>
+        </PageIntro>
 
         <div style={{ height: 1, background: "var(--border)", marginBottom: 36 }} />
 
+        <p className="editorial-note">Published by <Link href="/about">SatoshisAndRands</Link> · Updated {article.updatedAt ?? article.date}. Source-checked educational content; not professionally certified tax advice.</p>
         {/* Article body */}
         <div
           className="article-body"
@@ -134,6 +137,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
         <div style={{ height: 1, background: "var(--border)", margin: "40px 0" }} />
 
+        <section className="info-card" aria-labelledby="article-sources"><h2 id="article-sources">Sources and scope</h2><ul>{article.sources.map(source => <li key={source.url}><a href={source.url}>{source.title}</a></li>)}</ul><p><Link href="/methodology">Editorial method and correction policy →</Link></p></section>
         {/* Disclaimer */}
         <div style={{ padding: "16px 20px", background: "rgba(245,166,35,0.05)", border: "1px solid rgba(245,166,35,0.15)", borderRadius: 10, marginBottom: 40 }}>
           <p style={{ fontFamily: "var(--font-nunito), sans-serif", fontSize: 12, fontWeight: 700, color: "var(--muted)", lineHeight: 1.6 }}>

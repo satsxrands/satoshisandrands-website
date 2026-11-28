@@ -1,5 +1,6 @@
 "use client";
 
+import { NdebelePattern } from "@/components/brand/NdebelePattern";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CgtIcon, ClassifierIcon, CarfIcon } from "@/components/TaxToolIcons";
@@ -40,6 +41,7 @@ export default function Sidebar() {
         flexDirection: "column",
       }}
     >
+      <div className="brand-sidebar-pattern"><NdebelePattern opacity={0.09}/></div>
       {/* Header — same height as breadcrumb so borders align */}
       <div
         style={{

@@ -1,14 +1,18 @@
+import { PageIntro } from "@/components/brand/PageIntro";
+import { ToolArticleLinks } from "@/components/ToolArticleLinks";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CgtIcon, ClassifierIcon, CarfIcon } from "@/components/TaxToolIcons";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://satoshisandrands.com/tax-tools" },
   title: "Free Crypto Tax Tools for South Africa — SatoshisAndRands",
   description:
-    "Three free crypto tax tools built for South African SARS compliance: CGT Calculator, Trader vs Investor Classifier, and CARF Compliance Checker. No signup, no data stored.",
+    "Three free crypto tax tools for South African crypto records and estimates: CGT Calculator, Trader vs Investor Classifier, and CARF Record Checklist. No signup. Financial inputs stay in your browser.",
   openGraph: {
+    url: "https://satoshisandrands.com/tax-tools",
     title: "Free Crypto Tax Tools for South Africa",
-    description: "CGT Calculator, Trader Classifier, and CARF Checker. Free, no signup, no data stored. Built for South African SARS rules.",
+    description: "CGT Calculator, Trader Classifier, and CARF Checker. Free, no signup. Financial inputs stay in your browser. Built for South African SARS rules.",
     images: [{ url: "/og-image.png", width: 1200, height: 630 }],
   },
   twitter: { card: "summary_large_image", images: ["/og-image.png"] },
@@ -20,7 +24,7 @@ const tools = [
     icon: <ClassifierIcon size={32} />,
     color: "var(--green)",
     title: "Trader Classifier",
-    desc: "5-question quiz to determine if SARS will treat you as an investor (CGT) or a trader (income tax).",
+    desc: "5-question quiz to explore capital and revenue indicators; not a SARS determination.",
     badge: "START HERE",
   },
   {
@@ -35,14 +39,14 @@ const tools = [
     icon: <CarfIcon size={32} />,
     color: "var(--red)",
     title: "CARF Checker",
-    desc: "Check your CARF compliance risk. SA exchanges report to SARS — find out where you stand.",
+    desc: "Review your records and tax preparation. Understand the CARF reporting timeline.",
   },
 ];
 
 export default function TaxToolsIndex() {
   return (
     <div className="tool-page" style={{ padding: "40px", maxWidth: 720, width: "100%" }}>
-      <div style={{ borderLeft: "3px solid var(--gold)", paddingLeft: 16, marginBottom: 36 }}>
+      <PageIntro eyebrow="Tax tools / Mzansi">
         <h1
           style={{
             fontFamily: "var(--font-bebas), sans-serif",
@@ -56,13 +60,14 @@ export default function TaxToolsIndex() {
           TAX TOOLS
         </h1>
         <p style={{ fontFamily: "var(--font-nunito), sans-serif", fontSize: 14, fontWeight: 600, color: "var(--muted)" }}>
-          Free tools for South African crypto holders. No signup, no data stored.
+          Free tools for South African crypto holders. No signup. Financial inputs stay in your browser.
         </p>
-      </div>
+      </PageIntro>
 
       <div style={{ display: "grid", gap: 16 }}>
         {tools.map((t) => (
           <Link
+            className="brand-card brand-tool-card"
             key={t.href}
             href={t.href}
             style={{
@@ -92,7 +97,7 @@ export default function TaxToolsIndex() {
                 >
                   {t.title}
                 </h3>
-                {(t as any).badge && (
+                {"badge" in t && t.badge && (
                   <span
                     style={{
                       fontFamily: "var(--font-nunito), sans-serif",
@@ -106,7 +111,7 @@ export default function TaxToolsIndex() {
                       letterSpacing: "0.05em",
                     }}
                   >
-                    {(t as any).badge}
+                    {"badge" in t ? t.badge : null}
                   </span>
                 )}
               </div>
@@ -120,6 +125,8 @@ export default function TaxToolsIndex() {
           </Link>
         ))}
       </div>
+      <Link className="kit-cta-card" href="/crypto-tax-kit">Filing your own ITR12 this year? The SARS-ready crypto kit takes you through it step by step. <span>See the kit →</span></Link>
+      <ToolArticleLinks toolPath="/tax-tools" />
     </div>
   );
 }

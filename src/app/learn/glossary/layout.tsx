@@ -1,3 +1,5 @@
+import { glossaryTerms } from "@/content/learn/glossary";
+import { JsonLd } from "@/components/JsonLd";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -8,7 +10,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Crypto Dictionary — SatoshisAndRands",
     description:
-      "Searchable glossary of 50+ crypto terms with simple, advanced, and South African context definitions.",
+      `Searchable glossary of ${glossaryTerms.length} crypto terms with simple, advanced, and South African context definitions.`,
     type: "website",
     url: "https://satoshisandrands.com/learn/glossary",
     images: [
@@ -24,7 +26,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Crypto Dictionary — SatoshisAndRands",
     description:
-      "Searchable glossary of 50+ crypto terms with SA context.",
+      `Searchable glossary of ${glossaryTerms.length} crypto terms with SA context.`,
     images: ["/og-image.png"],
   },
   robots: {
@@ -38,5 +40,7 @@ export default function GlossaryLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  const base="https://satoshisandrands.com/learn/glossary";
+  return <><JsonLd id="dictionary-jsonld" data={{"@context":"https://schema.org","@type":"DefinedTermSet","@id":`${base}#dictionary`,name:"Crypto Dictionary",url:base,inLanguage:"en-ZA",hasDefinedTerm:glossaryTerms.map(t=>({"@type":"DefinedTerm",name:t.term,description:t.simpleDefinition,termCode:t.id,url:`${base}?term=${t.id}`,inDefinedTermSet:`${base}#dictionary`}))}}/>{children}</>;
+
 }

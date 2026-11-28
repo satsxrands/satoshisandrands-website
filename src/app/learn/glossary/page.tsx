@@ -1,4 +1,5 @@
 "use client";
+import { PageIntro } from "@/components/brand/PageIntro";
 
 import { useState, useMemo, useEffect, Suspense } from "react";
 import Link from "next/link";
@@ -10,29 +11,30 @@ import {
   type DictTerm,
 } from "@/content/learn/glossary";
 
-function GlossaryContent() {
+function TermDeepLink({ onTerm }: { onTerm: (term: string | null) => void }) {
   const searchParams = useSearchParams();
   const termParam = searchParams.get("term");
 
+  useEffect(() => {
+    onTerm(termParam);
+    if (!termParam) return;
+    const timer = setTimeout(() => {
+      const element = Array.from(document.querySelectorAll("[data-term-id]"))
+        .find((node) => node.getAttribute("data-term-id") === termParam);
+      element?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 100);
+    return () => clearTimeout(timer);
+  }, [termParam, onTerm]);
+
+  return null;
+}
+
+function GlossaryContent() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<
     DictTerm["category"] | "All"
   >("All");
   const [expandedTermId, setExpandedTermId] = useState<string | null>(null);
-
-  // Auto-expand term if URL param provided
-  useEffect(() => {
-    if (termParam) {
-      setExpandedTermId(termParam);
-      // Scroll to the term
-      setTimeout(() => {
-        const element = document.querySelector(`[data-term-id="${termParam}"]`);
-        if (element) {
-          element.scrollIntoView({ behavior: "smooth", block: "center" });
-        }
-      }, 100);
-    }
-  }, [termParam]);
 
   const categories = getCategories();
   const categoryOptions: (DictTerm["category"] | "All")[] = ["All", ...categories];
@@ -59,6 +61,9 @@ function GlossaryContent() {
         paddingBottom: "80px",
       }}
     >
+      <Suspense fallback={null}>
+        <TermDeepLink onTerm={setExpandedTermId} />
+      </Suspense>
       {/* Sticky Breadcrumb */}
       <div
         style={{
@@ -103,7 +108,7 @@ function GlossaryContent() {
           padding: "60px 40px 40px",
         }}
       >
-        <h1
+        <PageIntro eyebrow="Learn / Crypto dictionary"><h1
           style={{
             margin: "0 0 12px 0",
             fontSize: "48px",
@@ -128,7 +133,7 @@ function GlossaryContent() {
         >
           Learn crypto and tax terms in simple and advanced definitions. South
           African context included for all entries.
-        </p>
+        </p></PageIntro>
 
         {/* Search Bar */}
         <div
@@ -140,6 +145,7 @@ function GlossaryContent() {
         >
           <input
             type="text"
+            aria-label="Search crypto dictionary"
             placeholder="Search terms (e.g., 'Bitcoin', 'tax', 'security')..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -267,6 +273,7 @@ function GlossaryContent() {
               >
                 {/* Term Header (Clickable) */}
                 <button
+                  aria-expanded={expandedTermId === term.id}
                   onClick={() =>
                     setExpandedTermId(
                       expandedTermId === term.id ? null : term.id
@@ -539,6 +546,7 @@ function GlossaryContent() {
         )}
       </div>
 
+      <section className="info-card" style={{margin:"24px 40px"}}><h2>Tax definitions and sources</h2><p>Tax context updated 2 October 2026. Read <a href="https://www.sars.gov.za/individuals/crypto-assets-tax/">SARS crypto guidance</a>, <a href="https://www.sars.gov.za/budget-tax-guide-2026-web-version/">the 2026 tax guide</a> and <Link href="/methodology">our methodology</Link>.</p></section>
       {/* Footer */}
       <footer
         style={{
@@ -564,17 +572,5 @@ function GlossaryContent() {
 }
 
 export default function GlossaryPage() {
-  return (
-    <Suspense
-      fallback={
-        <main style={{ background: "var(--bg)", minHeight: "100vh" }}>
-          <div style={{ padding: "60px 40px", textAlign: "center", color: "var(--muted)" }}>
-            Loading glossary...
-          </div>
-        </main>
-      }
-    >
-      <GlossaryContent />
-    </Suspense>
-  );
+  return <GlossaryContent />;
 }

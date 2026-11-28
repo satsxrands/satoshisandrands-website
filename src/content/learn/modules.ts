@@ -1,3 +1,4 @@
+import { taxSources, type SourceReference } from "@/content/sources";
 export type Category = "Security" | "Crypto 101" | "Trading" | "Tax";
 export type Difficulty = "beginner" | "intermediate" | "advanced";
 
@@ -19,9 +20,17 @@ export interface Module {
   relatedModules: string[];
   publishedAt: Date;
   updatedAt?: Date;
+  sources?: SourceReference[];
 }
 
 export const modules: Module[] = [
+  {
+    slug:"crypto-transfer-networks",title:"Check the Network Before Sending Crypto",description:"Coffee × Crypto: why the coin, network and receiving platform must match before a transfer.",category:"Security",difficulty:"beginner",estimatedTime:4,
+    lessons:[{id:"lesson-1",title:"A ticker is not a network",estimatedTime:2},{id:"lesson-2",title:"Before you send",estimatedTime:2}],
+    contentHTML:`<h3>A ticker is not a network</h3><p>A crypto transfer needs a supported asset, the correct blockchain network and the recipient’s destination details. Matching an address format alone does not establish that a platform will credit the transfer.</p><p>For example, a token can exist on multiple networks. The receiving platform may accept only some of them. Check its current deposit instructions for that exact asset before choosing a withdrawal network.</p><h3>Before you send</h3><ol><li>Open the recipient platform’s deposit instructions yourself.</li><li>Match the asset and the full network name at both ends.</li><li>Check whether a memo or destination tag is required, along with minimum deposits and fees.</li><li>Check the copied destination carefully, including after pasting.</li><li>Where supported, send a small test above the minimum deposit and confirm receipt before sending more.</li></ol><p>Transfers can be difficult or impossible to recover. Never enter a seed phrase to receive funds or trust a stranger offering recovery. A test transfer reduces some operational risks; it does not guarantee safety.</p><h2>Keep a record</h2><p>Save the transaction hash, network, amount, date and fees. These records help you trace a transfer and reconcile your crypto activity.</p><p><a href="/series/coffee-x-crypto">Continue Coffee × Crypto</a> or read <a href="/learn/wallet-security">Wallet Security</a>.</p>`,
+    relatedModules:["wallet-security","bitcoin-basics"],publishedAt:new Date("2026-10-02"),updatedAt:new Date("2026-10-02"),sources:[{title:"Ethereum documentation: networks and separate transaction histories",url:"https://ethereum.org/developers/docs/networks/"}],
+  },
+
   // ─── SECURITY (First) ───────────────────────────────────────────────────────
   {
     slug: "wallet-security",
@@ -227,17 +236,27 @@ export const modules: Module[] = [
       <p>The estimate is educational, not tax advice — but the numbers it uses are the real SARS parameters.</p>
 
       <h3>The Tax Reality</h3>
-      <p>Here's the part that doesn't change with the technology: <strong>SARS taxes every crypto disposal — even the ones a machine makes for you.</strong></p>
+      <p>Here's the part that doesn't change with the technology: <strong>Automating crypto payments does not remove the need to account for disposals and determine their tax treatment.</strong></p>
       <ul>
         <li>An agent spending USDC from your wallet is <em>you</em> disposing of an asset</li>
-        <li>Each disposal is a taxable event: gain or loss against your cost basis</li>
+        <li>Record each disposal and its gain or loss against substantiated costs; tax due depends on treatment and the annual position.</li>
         <li>Capital vs revenue treatment follows your conduct, not your software</li>
         <li>"My agent did it" is not a defence — the wallet is yours, and so is the liability</li>
       </ul>
       <p>If agents start making hundreds of micro-payments on your behalf, that's hundreds of disposals to account for. The tech is new. The tax rules aren't.</p>
       <p>Start with our <a href="/learn/sa-crypto-tax-overview">SA Crypto Tax Overview</a> to understand the fundamentals, and keep records from day one — machines are excellent at creating taxable events and terrible at keeping your SARS file.</p>
+
+      <h3>See the live example and sources</h3>
+      <p>Our live South African demo catalogue is available at <a href="https://agents.tunelo.co.za" target="_blank" rel="noreferrer">agents.tunelo.co.za</a>. It shows the paid endpoints used to test the flow.</p>
+      <ul>
+        <li><a href="https://www.rfc-editor.org/rfc/rfc9110#status.402" target="_blank" rel="noreferrer">HTTP 402 in RFC 9110</a> — the original “Payment Required” status definition.</li>
+        <li><a href="https://docs.x402.org/introduction" target="_blank" rel="noreferrer">x402 documentation</a> — the protocol overview and documented API, content, and microservice use cases.</li>
+        <li><a href="https://docs.x402.org/core-concepts/client-server" target="_blank" rel="noreferrer">x402 client/server flow</a> — request, payment requirement, signed payment, and response.</li>
+      </ul>
     `,
     relatedModules: ["sa-crypto-tax-overview", "ethereum-tokens"],
+    updatedAt: new Date("2026-10-02"),
+    sources: [taxSources["crypto"]],
     publishedAt: new Date("2026-07-10"),
   },
 
@@ -266,7 +285,7 @@ export const modules: Module[] = [
         <li>Month 2: BTC at R180k → You buy 0.0056 BTC (more at lower price)</li>
         <li>Month 3: BTC at R220k → You buy 0.0045 BTC (less at higher price)</li>
       </ul>
-      <p>Over 3 months, your average cost is lower than if you'd invested all R3,000 at once.</p>
+      <p>In this example the regular purchases give a slightly lower average cost before fees. In a rising market, buying earlier can give a lower cost instead.</p>
 
       <h3>Advantages</h3>
       <ul>
@@ -284,15 +303,17 @@ export const modules: Module[] = [
       </ul>
 
       <h3>Tax in South Africa</h3>
-      <p>Each purchase is a transaction. When you sell, SARS treats it as capital gains/loss based on your weighted average cost.</p>
+      <p>Keep the acquisition costs and fees for each purchase. On disposal, substantiate the applicable base cost and determine capital or revenue treatment from the facts; weighted average is not a universal crypto rule.</p>
     `,
     relatedModules: ["grid-trading"],
+    updatedAt: new Date("2026-10-02"),
+    sources: [taxSources["crypto"]],
     publishedAt: new Date("2026-03-28"),
   },
   {
     slug: "grid-trading",
     title: "Grid Trading 101",
-    description: "Automate profits using grid trading: place orders at set intervals and capture volatility.",
+    description: "Understand grid trading, its risks, fees and recordkeeping requirements.",
     category: "Trading",
     difficulty: "intermediate",
     estimatedTime: 20,
@@ -304,20 +325,20 @@ export const modules: Module[] = [
     ],
     contentHTML: `
       <h2>Grid Trading 101: Systematic Volatility Capture</h2>
-      <p>Grid trading is a bot strategy that places buy and sell orders at fixed price intervals, profiting from price swings within a range.</p>
+      <p>Grid trading is a bot strategy that places buy and sell orders at fixed price intervals, aiming to capture price swings within a range. Losses remain possible.</p>
 
       <h3>How Grid Trading Works</h3>
       <p>Example: BTC range R200k–R220k, 10 grids</p>
       <ul>
         <li>Place 10 buy orders: R200k, R202k, R204k... R218k</li>
         <li>Place 10 sell orders: R202k, R204k, R206k... R220k</li>
-        <li>When price drops to R202k, bot buys. When it rises to R202k+spread, bot sells for profit</li>
+        <li>When price drops to R202k, bot buys. A higher sell order can realise a gross gain, which fees may reduce or eliminate</li>
         <li>Repeat continuously within the range</li>
       </ul>
 
       <h3>Key Parameters</h3>
       <p><strong>Upper/Lower Bounds:</strong> Define your trading range based on technical analysis or recent support/resistance.</p>
-      <p><strong>Grid Levels:</strong> More grids = smaller profits per trade but more frequent trades.</p>
+      <p><strong>Grid Levels:</strong> More grids reduce spacing and can increase transaction frequency and fees.</p>
       <p><strong>Profit Margin:</strong> Spread between buy and sell orders (usually 0.5%–2%).</p>
 
       <h3>Advantages</h3>
@@ -333,10 +354,12 @@ export const modules: Module[] = [
         <li>Breakout above/below range: grid runs out of capital or gets stuck</li>
         <li>Fees add up with frequent trades</li>
         <li>Requires initial capital for grid coverage</li>
-        <li>Tax complexity: each micro-trade is a taxable event (SA)</li>
+        <li>Recordkeeping complexity: reconcile each disposal and determine applicable tax treatment.</li>
       </ul>
     `,
     relatedModules: ["dca-investing"],
+    updatedAt: new Date("2026-10-02"),
+    sources: [taxSources["crypto"]],
     publishedAt: new Date("2026-03-28"),
   },
 
@@ -349,104 +372,33 @@ export const modules: Module[] = [
     difficulty: "beginner",
     estimatedTime: 25,
     lessons: [
-      { id: "lesson-1", title: "Tax Types & Categories", estimatedTime: 6 },
+      { id: "lesson-1", title: "Income or capital?", estimatedTime: 6 },
       { id: "lesson-2", title: "SARS Reporting Requirements", estimatedTime: 7 },
       { id: "lesson-3", title: "Record-Keeping & Documentation", estimatedTime: 6 },
       { id: "lesson-4", title: "Common Mistakes to Avoid", estimatedTime: 6 },
     ],
-    contentHTML: `
-      <h2>South Africa Crypto Tax Overview</h2>
-      <p>SARS treats crypto as taxable assets. There are three main tax types you need to know about.</p>
-
-      <h3>Three Tax Categories</h3>
-      <p><strong>1. Capital Gains Tax (CGT)</strong> on selling crypto for profit (long-term)</p>
-      <ul>
-        <li>Only 40% of gains are taxable (inclusion rate)</li>
-        <li>Basic exemption: R50,000/year per person (up from R40,000 for 2025/26 and earlier)</li>
-        <li>Tax depends on your marginal rate (up to 45%)</li>
-      </ul>
-
-      <p><strong>2. Income Tax</strong> on crypto-to-crypto trades (frequent trading)</p>
-      <ul>
-        <li>100% of profits taxable if trading is your business</li>
-        <li>Deductible expenses against income</li>
-      </ul>
-
-      <p><strong>3. Withholding Tax</strong> on staking/rewards (8% for now)</p>
-      <ul>
-        <li>Applied to yield farming, staking rewards</li>
-        <li>Changes periodically by regulation</li>
-      </ul>
-
-      <h3>SARS Reporting</h3>
-      <ul>
-        <li>Declare all gains in your annual tax return (ITR12 or ITR14)</li>
-        <li>Provide transaction records (dates, amounts, prices)</li>
-        <li>Report foreign accounts if over R250k</li>
-        <li>SARS now has data-sharing agreements with exchanges</li>
-      </ul>
-
-      <h3>Record-Keeping</h3>
-      <p>Keep for 5 years: buy/sell confirmations, deposit/withdrawal proof, spot prices at time of transaction.</p>
-
-      <h3>Common Mistakes</h3>
-      <ul>
-        <li>Not declaring gains as "just crypto volatility"</li>
-        <li>Mixing personal and investment wallets</li>
-        <li>Losing records (exchanges disappear)</li>
-        <li>Forgetting to declare foreign exchange income</li>
-      </ul>
-    `,
+    contentHTML: "<p>Crypto can produce revenue income or capital gains. Use the correct assessment year and analyse the actual activity.</p><h3>Income or capital?</h3><p>Trading profits and rewards can have different treatment from capital disposals. There is no blanket 8% crypto staking withholding rate in this guide. A short quiz cannot decide your tax position.</p><h3>Preparing your return</h3><p>Reconcile receipts, sales, swaps and your own wallet transfers. Use the current return instructions. Read the <a href=\"/blog/declare-crypto-on-itr12\">ITR12 preparation guide</a>; choose 2025/26 or 2026/27 in the <a href=\"/tax-tools/cgt\">calculator</a>.</p><h3>Keeping evidence</h3><p>Keep exchange exports, acquisition proof, ZAR valuations and fees. Retain documents needed for open audits or disputes and to support later disposals.</p><h3>Common mistakes</h3><p>Do not apply an annual exclusion separately to every sale, assume holding periods settle classification, or treat foreign platforms as tax-free. Seek advice on complex DeFi and historical errors.</p>",
+    updatedAt: new Date("2026-10-02"),
+    sources: [taxSources["crypto"], taxSources["records"]],
     relatedModules: ["capital-gains-calculation", "ai-agent-payments"],
     publishedAt: new Date("2026-03-28"),
   },
   {
     slug: "capital-gains-calculation",
     title: "Capital Gains Calculation",
-    description: "Calculate your taxable gains accurately: cost basis, weighted average, and CGT liability.",
+    description: "Learn how substantiated costs, annual aggregation and capital losses affect a tax estimate.",
     category: "Tax",
     difficulty: "intermediate",
     estimatedTime: 18,
     lessons: [
-      { id: "lesson-1", title: "Cost Basis & Weighted Average", estimatedTime: 5 },
+      { id: "lesson-1", title: "Substantiating base cost", estimatedTime: 5 },
       { id: "lesson-2", title: "Calculating Gains", estimatedTime: 5 },
       { id: "lesson-3", title: "Tax Liability in SA", estimatedTime: 4 },
       { id: "lesson-4", title: "Using the CGT Calculator", estimatedTime: 4 },
     ],
-    contentHTML: `
-      <h2>Capital Gains Calculation</h2>
-      <p>Accurate cost basis is critical. Get it wrong, and you'll either overpay tax or face penalties.</p>
-
-      <h3>Cost Basis: Weighted Average Method</h3>
-      <p>South Africa uses the weighted average cost method (WACM). When you sell, your cost is the average of all buys.</p>
-
-      <p>Example:</p>
-      <ul>
-        <li>Buy 1 BTC at R100k</li>
-        <li>Buy 2 BTC at R110k</li>
-        <li>Sell 1.5 BTC at R120k</li>
-      </ul>
-      <p>Weighted cost = (1×100k + 2×110k) / 3 = R106,667</p>
-      <p>Gain per unit = R120k - R106,667 = R13,333</p>
-      <p>Total gain = 1.5 × R13,333 = R20,000</p>
-
-      <h3>Calculating Gains</h3>
-      <p><strong>Gain = Selling Price - Cost Basis</strong></p>
-      <p>Include all costs: exchange fees, transfer fees, conversion fees.</p>
-
-      <h3>SA Tax Liability</h3>
-      <p>Taxable gain = Total gain × 40% (inclusion rate)</p>
-      <p>Tax owed = Taxable gain × Your marginal tax rate</p>
-      <p>After R50,000 annual exemption:</p>
-      <ul>
-        <li>18% bracket: 40% × 18% = 7.2% effective</li>
-        <li>26% bracket: 40% × 26% = 10.4% effective</li>
-        <li>41% bracket: 40% × 41% = 16.4% effective</li>
-      </ul>
-
-      <h3>Using the CGT Calculator</h3>
-      <p>Our calculator handles weighted average automatically. Input your buy/sell transactions, and it computes your liability.</p>
-    `,
+    contentHTML: "<p>Reconcile each capital disposal before calculating the annual position.</p><h3>Substantiating base cost</h3><p>Keep acquisition evidence and establish the allowable base-cost method. The calculator takes the substantiated total for the units sold; it does not automatically choose or calculate a weighted-average acquisition ledger.</p><h3>Calculating a disposal</h3><p>Proceeds minus base cost and allowable selling costs gives the gain or loss. Example: R60,000 proceeds minus R35,000 cost and R1,000 fees gives R24,000.</p><h3>Annual aggregation</h3><p>Combine applicable capital gains and losses across the year. Apply the year\u2019s exclusion once and account for an assessed capital loss brought forward before applying the inclusion rate. A net annual loss also has its annual exclusion applied. Read the <a href=\"/blog/crypto-losses-tax-south-africa\">loss example</a>.</p><h3>Using the calculator</h3><p>Add all relevant disposals or enter other annual capital totals. The tool compares income tax before and after the included gain, with the chosen year and age rebates. Read its assumptions before using an estimate for filing.</p>",
+    updatedAt: new Date("2026-10-02"),
+    sources: [taxSources["cgt"], taxSources["budget"], taxSources["rates"]],
     relatedModules: ["sa-crypto-tax-overview"],
     publishedAt: new Date("2026-03-28"),
   },
@@ -466,9 +418,9 @@ export const getCategories = (): Category[] => {
 };
 
 export const getRelatedModules = (slug: string): Module[] => {
-  const module = getModuleBySlug(slug);
-  if (!module) return [];
-  return module.relatedModules
+  const learningModule = getModuleBySlug(slug);
+  if (!learningModule) return [];
+  return learningModule.relatedModules
     .map((s) => getModuleBySlug(s))
     .filter((m): m is Module => m !== undefined);
 };

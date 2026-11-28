@@ -26,9 +26,9 @@ export const glossaryTerms: DictTerm[] = [
     advancedDefinition:
       "A decentralized peer-to-peer electronic cash system using proof-of-work consensus and SHA-256 cryptographic hashing. Bitcoin operates on an immutable ledger (the blockchain) with a fixed supply cap of 21 million coins.",
     example:
-      "Instead of sending R1,000 via a bank (which takes days and charges fees), you can send Bitcoin instantly to anyone in the world.",
+      "You can send Bitcoin without a bank intermediary. Fees, confirmation times and the recipient’s supported payment method still matter.",
     saContext:
-      "Bitcoin is treated as a capital asset by SARS for CGT purposes. South Africans can buy Bitcoin on exchanges like Luno, Valr, or Kraken.",
+      "Bitcoin gains may be capital or revenue in nature depending on the facts and intention. Keep ZAR records of acquisitions and disposals.",
     relatedTerms: ["blockchain", "cryptocurrency", "wallet", "private-key"],
   },
   {
@@ -55,7 +55,7 @@ export const glossaryTerms: DictTerm[] = [
     example:
       "Bitcoin's blockchain records every Bitcoin transaction ever made. You can view it publicly at blockchain.com.",
     saContext:
-      "Understanding blockchain helps you understand why cryptocurrency holdings are taxable and how to track transaction history for tax reporting to SARS.",
+      "Blockchain records can help reconcile crypto activity. Holding crypto alone does not automatically create taxable income; receipts and disposals require analysis.",
     relatedTerms: ["bitcoin", "distributed-ledger", "smart-contract"],
   },
   {
@@ -83,7 +83,7 @@ export const glossaryTerms: DictTerm[] = [
     example:
       "USDC is a token on Ethereum that represents US dollars. Uniswap governance tokens represent voting power in protocol decisions.",
     saContext:
-      "Altcoins and tokens are taxable in South Africa. You must track cost base and fair market value at purchase and sale for CGT.",
+      "Crypto receipts and disposals can have capital or revenue consequences. Keep acquisitions, fees, proceeds and ZAR valuations traceable.",
     relatedTerms: ["cryptocurrency", "erc-20", "nft", "ico"],
   },
   {
@@ -125,7 +125,7 @@ export const glossaryTerms: DictTerm[] = [
     example:
       "Your public key generates your wallet address. You can give your address to anyone, and they can send you Bitcoin—they can't steal from you.",
     saContext:
-      "Your public key/address is what you report to SARS as your holding address. Keep records of all addresses you own.",
+      "Keep records linking your wallet addresses to transactions. What you must provide to SARS depends on the return or specific request; an address is not a substitute for transaction records.",
     relatedTerms: ["private-key", "address", "signature"],
   },
   {
@@ -167,7 +167,7 @@ export const glossaryTerms: DictTerm[] = [
     example:
       "A smart contract could say: 'If person A sends me R100, automatically send them 0.001 BTC.' No middleman needed.",
     saContext:
-      "Smart contract interactions (DeFi, staking, token swaps) generate taxable events in South Africa. Each transaction must be tracked for tax reporting.",
+      "Contract activity can include taxable receipts or disposals, but not every interaction is taxable. Keep transaction evidence and seek advice on complex activity.",
     relatedTerms: ["ethereum", "defi", "evm", "gas"],
   },
 
@@ -183,7 +183,7 @@ export const glossaryTerms: DictTerm[] = [
     example:
       "Instead of selling your Bitcoin when the price drops 20%, HODLing means you believe in the long-term value and don't panic-sell.",
     saContext:
-      "HODLing for longer than 1 year may help with SARS tax treatment (long-term capital gains vs short-term). Keep detailed records of when you bought.",
+      "South Africa has no automatic one-year crypto holding rule that establishes capital treatment. Intention and the surrounding facts matter.",
     relatedTerms: ["dca", "diamond-hands", "fomo", "pump-and-dump"],
   },
   {
@@ -193,11 +193,11 @@ export const glossaryTerms: DictTerm[] = [
     simpleDefinition:
       "Buying a fixed amount of cryptocurrency regularly (weekly or monthly) no matter the price. This reduces the impact of price swings.",
     advancedDefinition:
-      "A disciplined investment strategy of investing a fixed amount at regular intervals, reducing timing risk and lowering average cost per unit over time.",
+      "A disciplined investment strategy of investing a fixed amount at regular intervals, reducing timing risk and spreading purchases across different prices without guaranteeing a lower cost or positive return.",
     example:
       "Instead of buying R10,000 of Bitcoin once, you buy R500 every week. If the price is high one week, you buy less; if it's low, you buy more. On average, you get a good price.",
     saContext:
-      "DCA is tax-efficient for South Africans. Track each purchase separately for cost base. If you sell, you calculate CGT on each purchase individually.",
+      "Regular purchases do not guarantee tax efficiency. Keep acquisition records and substantiate the allowable cost and treatment when disposing of units.",
     relatedTerms: ["hodl", "cost-base", "cgt"],
   },
   {
@@ -225,7 +225,7 @@ export const glossaryTerms: DictTerm[] = [
     example:
       "Bitcoin rises 50% in a month. You buy at the top because you're afraid you'll miss the gains. Then the price crashes 30%, and you panic-sell at a loss.",
     saContext:
-      "FOMO-driven trading in South Africa often leads to CGT losses. Keep a trading journal to identify emotional decisions and improve discipline.",
+      "Emotional purchases can lead to losses. Keep a decision journal and transaction evidence; capital or revenue treatment depends on the facts.",
     relatedTerms: ["fud", "diamondHands", "paperhands"],
   },
   {
@@ -253,7 +253,7 @@ export const glossaryTerms: DictTerm[] = [
     example:
       "You have R10,000. With 10x leverage, you control R100,000 worth of Bitcoin. If Bitcoin goes up 10%, you make R10,000 profit (100% return). But if it drops 10%, you lose everything.",
     saContext:
-      "Leveraged trading is risky. In South Africa, losses on margin trades are still taxable, and you must report gains even if you lose overall.",
+      "Leveraged products can have different tax treatment from spot holdings. Record all proceeds, costs, fees and liquidations; a loss is not itself taxable income.",
     relatedTerms: ["liquidation", "margin-call", "futures"],
   },
   {
@@ -267,7 +267,7 @@ export const glossaryTerms: DictTerm[] = [
     example:
       "You buy Bitcoin with 5x leverage at R700,000. Bitcoin drops to R630,000. Your position is automatically sold at a loss to prevent the exchange from losing money.",
     saContext:
-      "Liquidations generate taxable events. Even if you're devastated by a loss, SARS still wants it reported for CGT purposes.",
+      "Record liquidation proceeds, acquisition costs and fees. Whether a resulting gain or loss is capital or revenue depends on the facts.",
     relatedTerms: ["leverage", "margin-call", "stop-loss"],
   },
   {
@@ -281,7 +281,7 @@ export const glossaryTerms: DictTerm[] = [
     example:
       "Bitcoin is at R700,000. You set up: buy at R650k, R600k, R550k and sell at R750k, R800k, R850k. As the price bounces, you buy dips and sell peaks.",
     saContext:
-      "Grid trading generates multiple taxable events. Each buy and sell is a transaction that must be reported. It can be complex to calculate taxes.",
+      "A bot can create many transactions and losses as well as gains. Reconcile each disposal, fees and the annual position; classification depends on the facts.",
     relatedTerms: ["dca", "technical-analysis", "algorithmic-trading"],
   },
 
@@ -361,11 +361,11 @@ export const glossaryTerms: DictTerm[] = [
     term: "Cold Storage",
     category: "Security",
     simpleDefinition:
-      "Keeping your cryptocurrency completely offline, away from the internet. Makes it impossible for hackers to steal (but you also can't quickly access it).",
+      "Keeping signing keys offline to reduce online exposure. It does not prevent every theft: physical access, a compromised backup or a maliciously signed transaction can still put funds at risk.",
     advancedDefinition:
       "Offline storage of cryptographic keys using hardware wallets, paper wallets, or air-gapped computers, eliminating network exposure.",
     example:
-      "You move your long-term Bitcoin holdings to a hardware wallet and store it in a safe. It's not connected to the internet, so hackers can't touch it.",
+      "You move your long-term Bitcoin holdings to a hardware wallet and store it in a safe. The keys are kept offline, reducing online exposure. You still need to protect the backup and verify transactions before signing.",
     saContext:
       "Long-term holdings should be in cold storage. Daily trading money can stay on exchanges, but your 'HODL' stash belongs in a hardware wallet or safe.",
     relatedTerms: ["hardware-wallet", "hot-wallet", "offline-wallet"],
@@ -377,13 +377,13 @@ export const glossaryTerms: DictTerm[] = [
     term: "Capital Gains Tax (CGT)",
     category: "Tax",
     simpleDefinition:
-      "A tax you pay on the profit when you sell cryptocurrency. If you bought Bitcoin for R700,000 and sold for R1,000,000, you owe tax on the R300,000 gain.",
+      "A capital gain may arise when you dispose of crypto held as a capital asset. Annual gains, losses, exclusions and other taxable income determine the additional income tax.",
     advancedDefinition:
-      "South African tax on the appreciation of capital assets, levied at 40% inclusion rate on net capital gains. Indexation relief and annual exemptions apply.",
+      "For South African individuals, 40% of a positive net capital gain enters taxable income after applicable exclusions and assessed capital losses. The inclusion rate is not a flat tax rate.",
     example:
-      "Buy 1 BTC for R700,000 (cost base). Sell for R1,000,000. Gain = R300,000. Taxable gain = R300,000 × 40% = R120,000. Tax owed depends on your income tax bracket.",
+      "In 2026/27, a R300,000 annual capital gain with no other gains or losses, less the R50,000 annual exclusion, leaves R250,000. At 40% inclusion, R100,000 enters taxable income.",
     saContext:
-      "SARS taxes cryptocurrency gains as capital gains. You must report each transaction. Use tax software or an accountant to calculate CGT accurately. Annual exemption (2026): R50,000 per person.",
+      "Crypto profits may be capital or revenue. The individual annual capital exclusion is R40,000 in 2025/26 and R50,000 in 2026/27, applied once to annual net capital gains or losses.",
     relatedTerms: ["cost-base", "capital-loss", "capital-asset"],
   },
   {
@@ -393,7 +393,7 @@ export const glossaryTerms: DictTerm[] = [
     simpleDefinition:
       "When you sell cryptocurrency for less than you paid for it, you have a loss. You can use this loss to offset other gains and reduce your tax bill.",
     advancedDefinition:
-      "Loss realized on disposal of capital assets, deductible against capital gains. Net capital losses cannot be carried forward indefinitely in South Africa.",
+      "An allowable loss on disposal of a capital asset. After annual aggregation and the annual exclusion, an assessed capital loss can carry forward against future capital gains; it does not reduce salary income.",
     example:
       "You buy Ethereum for R50,000 but sell for R30,000. You have a R20,000 capital loss. You can use this to offset other crypto gains.",
     saContext:
@@ -423,7 +423,7 @@ export const glossaryTerms: DictTerm[] = [
     advancedDefinition:
       "Income derived from the regular or frequent trading of assets. Subject to income tax at marginal rates rather than capital gains tax, typically resulting in higher tax liability.",
     example:
-      "You buy and sell crypto 50 times a year. SARS considers this a 'trading business,' not investment. Your profits are taxed as income (up to 45%) instead of capital gains (40% inclusion).",
+      "Frequent buying and selling may indicate revenue activity, but there is no fixed transaction-count test. Classification requires the full facts, including intention and conduct.",
     saContext:
       "If SARS thinks you're trading (not investing), they tax you as business income. This is expensive. Keep careful records of your intentions and holding periods.",
     relatedTerms: ["cgt", "capital-asset", "business-income"],
@@ -435,11 +435,11 @@ export const glossaryTerms: DictTerm[] = [
     simpleDefinition:
       "The South African government's tax authority. They collect taxes, including taxes on your cryptocurrency gains.",
     advancedDefinition:
-      "South Africa's federal tax collection agency responsible for administering tax law and compliance enforcement.",
+      "South Africa’s national revenue authority, responsible for administering tax laws and collecting revenue.",
     example:
       "When you file your annual tax return (ITR12), you report your crypto gains to SARS. They decide if they agree with your calculations.",
     saContext:
-      "SARS has been cracking down on crypto non-disclosure. If you don't report crypto gains and get audited, penalties can be 75%+ of unpaid taxes. Always comply.",
+      "Correctly disclose taxable crypto amounts. Penalties and interest depend on the law, facts and any applicable relief; there is no universal crypto penalty rate.",
     relatedTerms: ["tax-return", "audit", "compliance"],
   },
   {
@@ -447,13 +447,13 @@ export const glossaryTerms: DictTerm[] = [
     term: "Tax Return (ITR12)",
     category: "Tax",
     simpleDefinition:
-      "A form you fill out once a year (by November) that tells SARS how much money you made, including crypto gains. Determines how much tax you owe.",
+      "The individual income tax return used to report income, deductions and applicable capital amounts. Filing obligations and deadlines depend on your circumstances and the current SARS filing season.",
     advancedDefinition:
       "Annual tax assessment document submitted to SARS reporting income, deductions, and taxable capital gains. The primary compliance mechanism for individual taxpayers.",
     example:
-      "In November 2026, you file your 2025 tax return listing: salary, crypto capital gains, losses, deductions. SARS calculates your tax bill.",
+      "For a tax year ending in February, prepare records for that year and check the applicable SARS filing-season deadline before submitting your ITR12.",
     saContext:
-      "South African tax year runs March–February. You must file by November. Include all crypto transactions. Use a tax professional if you have complex holdings.",
+      "The individual tax year generally runs from March to February. Filing deadlines vary, including for provisional taxpayers. Retain complete records and report amounts in the appropriate return fields.",
     relatedTerms: ["sars", "compliance", "audit"],
   },
   {
@@ -463,7 +463,7 @@ export const glossaryTerms: DictTerm[] = [
     simpleDefinition:
       "A strategy where you deliberately sell a losing cryptocurrency to lock in the loss, then use that loss to reduce your overall tax bill.",
     advancedDefinition:
-      "Tax planning strategy of realizing losses on underperforming assets to offset capital gains and reduce tax liability. Subject to wash-sale and substance-over-form rules.",
+      "Realising allowable capital losses to offset capital gains. South African rules concerning connected persons, reacquisitions and anti-avoidance can affect a claimed loss; get advice before arranging transactions.",
     example:
       "You have a R50,000 gain on Bitcoin and a R50,000 loss on Ethereum. Sell the losing Ethereum, offset the gain, and owe R0 tax on the combined position.",
     saContext:

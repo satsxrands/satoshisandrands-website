@@ -38,7 +38,13 @@ export default function CryptoTaxKitPage() {
             <span className="kit-price-r">R</span>{KIT.preorderPrice}
             <span className="kit-price-later">R{KIT.launchPrice} after launch</span>
           </p>
-          <p className="kit-delivery">Delivered to your inbox by <strong>{KIT.deliveryDate}</strong>, in time for the July 2027 filing season. Pay once, no subscription.</p>
+          <p className="kit-delivery">
+            {pay ? (
+              <>Delivered to your inbox by <strong>{KIT.deliveryDate}</strong>, in time for the July 2027 filing season. Pay once, no subscription.</>
+            ) : (
+              <>The kit ships by <strong>{KIT.deliveryDate}</strong>. Sign up and we&apos;ll email you when pre-orders open at this price.</>
+            )}
+          </p>
           {pay ? (
             <>
               <PreorderButton href={pay} label={`Pre-order for R${KIT.preorderPrice}`} />

@@ -42,3 +42,25 @@ test('pre-order link only accepts https Paystack hosts', () => {
     assert.equal(preorderUrl(bad), null, String(bad));
   }
 });
+
+import { sealToken, openToken, TOKEN_TTL_MS } from '../src/lib/confirmToken.ts';
+const SECRET = 'x'.repeat(40);
+test('confirm token round-trips and hides the email', () => {
+  const t = sealToken('someone@example.co.za', 1000, SECRET);
+  assert.ok(!t.includes('someone') && !Buffer.from(t, 'base64url').toString('latin1').includes('someone'));
+  assert.equal(openToken(t, 1000 + TOKEN_TTL_MS - 1, SECRET), 'someone@example.co.za');
+});
+test('confirm token expires', () => {
+  const t = sealToken('a@example.co.za', 0, SECRET);
+  assert.equal(openToken(t, TOKEN_TTL_MS + 1, SECRET), null);
+});
+test('tampered, foreign-key or junk tokens are refused', () => {
+  const t = sealToken('a@example.co.za', 0, SECRET);
+  const raw = Buffer.from(t, 'base64url'); raw[raw.length - 1] ^= 1;
+  assert.equal(openToken(raw.toString('base64url'), 1, SECRET), null);
+  assert.equal(openToken(t, 1, 'y'.repeat(40)), null);
+  for (const junk of [undefined, null, 42, '', 'short', 'A'.repeat(5000)]) assert.equal(openToken(junk, 1, SECRET), null);
+});
+test('a short signing secret is rejected loudly when sealing', () => {
+  assert.throws(() => sealToken('a@example.co.za', 0, 'short'));
+});

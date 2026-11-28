@@ -1,37 +1,25 @@
 import { NextResponse } from "next/server";
 import { rateLimit, getClientIp } from "@/lib/rateLimit";
 import { validateSignup, stripDashes } from "@/lib/signup";
-import { KIT, preorderUrl } from "@/lib/kit";
+import { KIT } from "@/lib/kit";
+import { sealToken } from "@/lib/confirmToken";
+import { KIT_FROM, SITE_URL, resendPost, emailHtml } from "@/lib/resend";
 
-// Sign-ups for the SARS-ready crypto kit. The list lives in a Resend audience
-// (no database on this site). The email address is never logged.
-const RESEND = "https://api.resend.com";
-const FROM = "Satoshis & Rands <kit@go.tunelo.co.za>";
+// Step 1 of double opt-in: send a confirmation link. Nothing is added to the
+// list here; /api/kit-confirm does that once the inbox owner presses Confirm.
+// The email address is never logged.
 
-function confirmationEmail() {
-  const pay = preorderUrl();
+const UNAVAILABLE = { error: "Sign-up is unavailable right now. Try again later." };
+
+function confirmationEmail(link: string) {
   const lines = [
-    "Thanks for signing up.",
-    `We'll email you when the ${KIT.name} is ready, by ${KIT.deliveryDate}, and send a few short SA crypto tax reminders before the July 2027 filing season.`,
-    pay ? `Want it at the R${KIT.preorderPrice} pre-order price instead of R${KIT.launchPrice}? Pre-order here: ${pay}` : "",
-    "Didn't sign up? Reply with the word remove and we'll take you off the list.",
+    "Please confirm your email address.",
+    `Open this link and press Confirm to join the ${KIT.name} list: ${link}`,
+    `Once you confirm, we'll email you when the kit is ready, by ${KIT.deliveryDate}, plus a few short SA crypto tax reminders before the July 2027 filing season. Every list email has an unsubscribe link.`,
+    "Didn't ask for this? Ignore this email. You won't be added to anything.",
     `Satoshis & Rands. Sold by ${KIT.seller}, ${KIT.sellerCity}. Education only, not tax advice.`,
-  ].filter(Boolean).map(stripDashes);
-  const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  const html = lines
-    .map((l) => esc(l).replace(/(https:\/\/[^\s]+)/g, '<a href="$1">$1</a>'))
-    .map((l) => `<p style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#141414">${l}</p>`)
-    .join("");
-  return { subject: stripDashes(`You're on the ${KIT.name} list`), text: lines.join("\n\n"), html };
-}
-
-async function resend(path: string, key: string, body: unknown) {
-  return fetch(`${RESEND}${path}`, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-    signal: AbortSignal.timeout(8000),
-  });
+  ].map(stripDashes);
+  return { subject: stripDashes(`Confirm your email for the ${KIT.name}`), text: lines.join("\n\n"), html: emailHtml(lines) };
 }
 
 export async function POST(request: Request) {
@@ -50,27 +38,20 @@ export async function POST(request: Request) {
   }
   const parsed = validateSignup(body);
   if (!parsed.ok) return NextResponse.json({ error: parsed.error }, { status: 400 });
-  if (parsed.bot) return NextResponse.json({ ok: true }); // look like success, store nothing
+  if (parsed.bot) return NextResponse.json({ ok: true }); // look like success, send nothing
 
   const key = process.env.RESEND_API_KEY;
-  const audience = process.env.KIT_AUDIENCE_ID;
-  if (!key || !audience) {
-    console.error("kit-signup: RESEND_API_KEY or KIT_AUDIENCE_ID is not set");
-    return NextResponse.json({ error: "Sign-up is unavailable right now. Try again later." }, { status: 503 });
+  const secret = process.env.KIT_SIGNING_SECRET;
+  if (!key || !secret) {
+    console.error("kit-signup: RESEND_API_KEY or KIT_SIGNING_SECRET is not set");
+    return NextResponse.json(UNAVAILABLE, { status: 503 });
   }
 
   try {
-    const added = await resend(`/audiences/${encodeURIComponent(audience)}/contacts`, key, {
-      email: parsed.email,
-      unsubscribed: false,
-    });
-    if (!added.ok && added.status !== 409) {
-      console.error(`kit-signup: Resend contacts returned ${added.status}`);
-      return NextResponse.json({ error: "Sign-up is unavailable right now. Try again later." }, { status: 502 });
-    }
-    const mail = confirmationEmail();
-    const sent = await resend("/emails", key, {
-      from: FROM,
+    const link = `${SITE_URL}/crypto-tax-kit/confirm#t=${sealToken(parsed.email, Date.now(), secret)}`;
+    const mail = confirmationEmail(link);
+    const sent = await resendPost("/emails", key, {
+      from: KIT_FROM,
       to: [parsed.email],
       reply_to: KIT.contactEmail,
       subject: mail.subject,
@@ -78,10 +59,13 @@ export async function POST(request: Request) {
       html: mail.html,
       tags: [{ name: "source", value: parsed.source }],
     });
-    if (!sent.ok) console.error(`kit-signup: Resend emails returned ${sent.status}`); // still signed up
+    if (!sent.ok) {
+      console.error(`kit-signup: Resend emails returned ${sent.status}`);
+      return NextResponse.json(UNAVAILABLE, { status: 502 });
+    }
   } catch {
     console.error("kit-signup: Resend request failed");
-    return NextResponse.json({ error: "Sign-up is unavailable right now. Try again later." }, { status: 502 });
+    return NextResponse.json(UNAVAILABLE, { status: 502 });
   }
   return NextResponse.json({ ok: true });
 }

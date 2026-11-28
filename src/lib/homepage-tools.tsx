@@ -15,14 +15,14 @@ export const homepageTools: HomepageTool[] = [
     icon: <ClassifierIcon size={32} />,
     accent: "var(--gold)",
     title: "TRADER CLASSIFIER",
-    desc: "5-question quiz: SARS investor vs trader.",
+    desc: "Explore capital versus revenue indicators.",
   },
   {
     href: "/tax-tools/carf",
     icon: <CarfIcon size={32} />,
     accent: "var(--red)",
-    title: "CARD CHECKER",
-    desc: "CARF compliance risk check for SA exchanges.",
+    title: "CARF CHECKER",
+    desc: "Review crypto records and CARF reporting dates.",
   },
   {
     href: "/market",
@@ -36,6 +36,6 @@ export const homepageTools: HomepageTool[] = [
     icon: <NewsIcon size={32} />,
     accent: "var(--green)",
     title: "SA CRYPTO NEWS",
-    desc: "Sentiment-scored headlines, updated 15-min.",
+    desc: "Source headlines, refreshed every 15 min.",
   },
 ];

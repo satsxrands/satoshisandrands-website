@@ -1,7 +1,9 @@
 "use client";
+import { PageIntro } from "@/components/brand/PageIntro";
 
 import { useState } from "react";
 import Link from "next/link";
+import { trackAction } from "@/lib/analytics";
 
 const QUESTIONS = [
   {
@@ -60,12 +62,12 @@ function getResult(score: number, answered: number) {
   if (answered < QUESTIONS.length) return null;
   if (score <= 3) {
     return {
-      verdict: "Likely Investor",
-      tag: "CGT Applies",
+      verdict: "Capital indicators",
+      tag: "Discuss capital treatment",
       color: "var(--green)",
       icon: "✓",
       description:
-        "SARS will likely treat your crypto gains as capital in nature. The R50,000 annual exclusion applies, and only 40% of your net gain is included in taxable income. Max effective rate: 18%.",
+        "Your answers show more capital indicators in this educational scoring guide. This is not a SARS determination. Review intent and the facts of each activity with a practitioner before selecting capital treatment.",
     };
   }
   if (score <= 7) {
@@ -79,12 +81,12 @@ function getResult(score: number, answered: number) {
     };
   }
   return {
-    verdict: "Likely Trader",
-    tag: "Income Tax Applies",
+    verdict: "Revenue indicators",
+    tag: "Discuss revenue treatment",
     color: "var(--red)",
     icon: "⚡",
     description:
-      "SARS will likely treat your crypto gains as revenue income. The R50,000 CGT exclusion does NOT apply. All gains are taxable at your full marginal rate (up to 45%). Consider professional advice and proper record-keeping.",
+      "Your answers show more revenue indicators in this educational scoring guide. This does not settle the treatment of every holding or activity. Review intent, allowable expenses and the relevant facts with a practitioner.",
   };
 }
 
@@ -101,7 +103,7 @@ export default function ClassifierPage() {
     padding: "12px 16px",
     borderRadius: 8,
     border: `1px solid ${selected ? color : "var(--border)"}`,
-    background: selected ? `${color}14` : "transparent",
+    background: selected ? "rgba(6,214,160,0.08)" : "transparent",
     color: selected ? "var(--white)" : "var(--muted)",
     fontFamily: "var(--font-nunito), sans-serif",
     fontSize: 13,
@@ -114,7 +116,7 @@ export default function ClassifierPage() {
 
   return (
     <div className="tool-page" style={{ padding: "40px", maxWidth: 680, width: "100%" }}>
-      <div style={{ borderLeft: "3px solid var(--green)", paddingLeft: 16, marginBottom: 32 }}>
+      <PageIntro eyebrow="Tax tools / Classification">
         <h1
           style={{
             fontFamily: "var(--font-bebas), sans-serif",
@@ -128,9 +130,9 @@ export default function ClassifierPage() {
           TRADER VS INVESTOR
         </h1>
         <p style={{ fontFamily: "var(--font-nunito), sans-serif", fontSize: 14, fontWeight: 600, color: "var(--muted)" }}>
-          5 questions to help you understand how SARS is likely to classify your crypto activity.
+          Five questions to organise a discussion about capital versus revenue treatment. This score is not a ruling, probability or professional tax opinion.
         </p>
-      </div>
+      </PageIntro>
 
       <div style={{ display: "grid", gap: 20 }}>
         {QUESTIONS.map((q, qi) => {
@@ -183,7 +185,8 @@ export default function ClassifierPage() {
                   return (
                     <button
                       key={opt.label}
-                      onClick={() => setAnswers((a) => ({ ...a, [q.id]: opt.score }))}
+                      aria-pressed={isSel}
+                      onClick={() => { const next = { ...answers, [q.id]: opt.score }; if (answered === 0) trackAction("tool_start", "classifier"); if (!result && Object.keys(next).length === QUESTIONS.length) trackAction("tool_complete", "classifier"); setAnswers(next); }}
                       style={optionStyle(isSel, "var(--green)")}
                     >
                       {isSel ? "✓ " : ""}{opt.label}
@@ -202,7 +205,7 @@ export default function ClassifierPage() {
           style={{
             marginTop: 28,
             background: "var(--card)",
-            border: `1px solid ${result.color}44`,
+            border: "1px solid var(--border)",
             borderRadius: 12,
             padding: 28,
           }}

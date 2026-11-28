@@ -1,4 +1,7 @@
 "use client";
+import { PageIntro } from "@/components/brand/PageIntro";
+import Link from "next/link";
+import { glossaryTerms } from "@/content/learn/glossary";
 
 import { useState } from "react";
 import { modules, getCategories, type Category } from "@/content/learn/modules";
@@ -22,6 +25,7 @@ export default function LearnPage() {
         paddingBottom: "80px",
       }}
     >
+      <div style={{padding:"16px 24px"}}><Link href="/series/coffee-x-crypto" style={{color:"var(--gold)"}}>Continue Coffee × Crypto →</Link></div>
       {/* Top Nav */}
       <nav
         style={{
@@ -44,7 +48,7 @@ export default function LearnPage() {
             alignItems: "center",
           }}
         >
-          <a
+          <Link
             href="/"
             style={{
               fontSize: "18px",
@@ -55,9 +59,9 @@ export default function LearnPage() {
             }}
           >
             SATOSHIS & RANDS
-          </a>
+          </Link>
           <div style={{ display: "flex", gap: "32px" }}>
-            <a
+            <Link
               href="/tax-tools"
               style={{
                 fontSize: "13px",
@@ -68,8 +72,8 @@ export default function LearnPage() {
               }}
             >
               TAX TOOLS
-            </a>
-            <a
+            </Link>
+            <Link
               href="/news"
               style={{
                 fontSize: "13px",
@@ -80,7 +84,7 @@ export default function LearnPage() {
               }}
             >
               NEWS
-            </a>
+            </Link>
           </div>
         </div>
       </nav>
@@ -93,7 +97,7 @@ export default function LearnPage() {
           padding: "60px 40px 40px",
         }}
       >
-        <h1
+        <PageIntro eyebrow="Learn / Built for Mzansi"><h1
           style={{
             fontSize: "48px",
             fontFamily: "'Bebas Neue', sans-serif",
@@ -116,7 +120,7 @@ export default function LearnPage() {
         >
           Free guides on crypto basics, South African tax rules, and trading
           strategies. Start with security, then build your knowledge.
-        </p>
+        </p></PageIntro>
       </section>
 
       {/* Filter Pills */}
@@ -185,7 +189,7 @@ export default function LearnPage() {
           padding: "0 40px 40px",
         }}
       >
-        <a
+        <Link
           href="/learn/glossary"
           style={{
             display: "inline-flex",
@@ -214,9 +218,9 @@ export default function LearnPage() {
         >
           📚 Crypto Dictionary
           <span style={{ fontSize: "12px", opacity: 0.8 }}>
-            50+ terms with SA context
+            {glossaryTerms.length} terms with SA context
           </span>
-        </a>
+        </Link>
       </section>
 
       {/* Module Grid */}

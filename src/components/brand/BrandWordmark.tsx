@@ -9,7 +9,7 @@ export function BrandWordmark({ size = "xl", stacked = true }: Props) {
   const px = SIZE_PX[size];
   if (stacked) {
     return (
-      <div style={{
+      <div className={size === "hero" ? "brand-wordmark-hero" : undefined} style={{
         fontFamily: "var(--font-bebas)",
         color: "var(--white)",
         lineHeight: 0.88,
@@ -24,7 +24,7 @@ export function BrandWordmark({ size = "xl", stacked = true }: Props) {
     );
   }
   return (
-    <div style={{
+    <div className={size === "hero" ? "brand-wordmark-hero" : undefined} style={{
       fontFamily: "var(--font-bebas)",
       color: "var(--white)",
       lineHeight: 0.9,

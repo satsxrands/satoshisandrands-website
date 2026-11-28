@@ -1,11 +1,10 @@
+import { PageIntro } from "@/components/brand/PageIntro";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   modules,
   getModuleBySlug,
-  getRelatedModules,
-  type Module,
 } from "@/content/learn/modules";
 import { ShareButton } from "@/components/ShareButton";
 import { ModuleOutline } from "@/components/ModuleOutline";
@@ -18,31 +17,31 @@ interface Props {
 }
 
 export async function generateStaticParams() {
-  return modules.map((module) => ({
-    slug: module.slug,
+  return modules.map((learningModule) => ({
+    slug: learningModule.slug,
   }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const module = getModuleBySlug(slug);
-  if (!module) return {};
-  const url = `https://satoshisandrands.com/learn/${module.slug}`;
+  const learningModule = getModuleBySlug(slug);
+  if (!learningModule) return {};
+  const url = `https://satoshisandrands.com/learn/${learningModule.slug}`;
   return {
-    title: `${module.title} — SatoshisAndRands Learn`,
-    description: module.description,
+    title: `${learningModule.title} — SatoshisAndRands Learn`,
+    description: learningModule.description,
     alternates: { canonical: url },
     openGraph: {
-      title: module.title,
-      description: module.description,
+      title: learningModule.title,
+      description: learningModule.description,
       url,
       type: "article",
       images: [{ url: "/og-image.png", width: 1200, height: 630 }],
     },
     twitter: {
       card: "summary_large_image",
-      title: module.title,
-      description: module.description,
+      title: learningModule.title,
+      description: learningModule.description,
       images: ["/og-image.png"],
     },
   };
@@ -57,14 +56,14 @@ const categoryColors: Record<string, string> = {
 
 export default async function ModuleDetailPage({ params }: Props) {
   const { slug } = await params;
-  const module = getModuleBySlug(slug);
+  const learningModule = getModuleBySlug(slug);
 
-  if (!module) {
+  if (!learningModule) {
     notFound();
   }
 
-  const borderColor = categoryColors[module.category];
-  const formattedDate = module.publishedAt.toLocaleDateString("en-US", {
+  const borderColor = categoryColors[learningModule.category];
+  const formattedDate = learningModule.publishedAt.toLocaleDateString("en-US", {
     year: "numeric",
     month: "short",
     day: "numeric",
@@ -73,10 +72,10 @@ export default async function ModuleDetailPage({ params }: Props) {
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: module.title,
-    description: module.description,
-    datePublished: module.publishedAt.toISOString(),
-    dateModified: (module.updatedAt ?? module.publishedAt).toISOString(),
+    headline: learningModule.title,
+    description: learningModule.description,
+    datePublished: learningModule.publishedAt.toISOString(),
+    dateModified: (learningModule.updatedAt ?? learningModule.publishedAt).toISOString(),
     author: {
       "@type": "Organization",
       name: "SatoshisAndRands",
@@ -92,10 +91,10 @@ export default async function ModuleDetailPage({ params }: Props) {
       },
     },
     image: "https://satoshisandrands.com/og-image.png",
-    articleSection: module.category,
+    articleSection: learningModule.category,
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `https://satoshisandrands.com/learn/${module.slug}`,
+      "@id": `https://satoshisandrands.com/learn/${learningModule.slug}`,
     },
   };
 
@@ -105,7 +104,7 @@ export default async function ModuleDetailPage({ params }: Props) {
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: "https://satoshisandrands.com" },
       { "@type": "ListItem", position: 2, name: "Learn", item: "https://satoshisandrands.com/learn" },
-      { "@type": "ListItem", position: 3, name: module.title, item: `https://satoshisandrands.com/learn/${module.slug}` },
+      { "@type": "ListItem", position: 3, name: learningModule.title, item: `https://satoshisandrands.com/learn/${learningModule.slug}` },
     ],
   };
 
@@ -152,12 +151,12 @@ export default async function ModuleDetailPage({ params }: Props) {
             Learn
           </Link>
           <span>›</span>
-          <span style={{ color: "var(--white)" }}>{module.title}</span>
+          <span style={{ color: "var(--white)" }}>{learningModule.title}</span>
         </div>
       </div>
 
       {/* Main Content */}
-      <div
+      <div className="learn-detail-content"
         style={{
           maxWidth: "1200px",
           margin: "0 auto",
@@ -167,12 +166,13 @@ export default async function ModuleDetailPage({ params }: Props) {
         }}
       >
         {/* Sidebar */}
-        <ModuleOutline module={module} />
+        <ModuleOutline module={learningModule} />
 
         {/* Main Content Area */}
         <div
           style={{
             flex: 1,
+            minWidth: 0,
             display: "flex",
             flexDirection: "column",
           }}
@@ -201,11 +201,11 @@ export default async function ModuleDetailPage({ params }: Props) {
                   marginBottom: "12px",
                 }}
               >
-                {module.category}
+                {learningModule.category}
               </div>
 
               {/* Title */}
-              <h1
+              <PageIntro eyebrow="Learn / Go deeper"><h1
                 style={{
                   margin: "0 0 12px 0",
                   fontSize: "36px",
@@ -215,8 +215,8 @@ export default async function ModuleDetailPage({ params }: Props) {
                   lineHeight: 1.2,
                 }}
               >
-                {module.title}
-              </h1>
+                {learningModule.title}
+              </h1></PageIntro>
 
               {/* Metadata */}
               <div
@@ -231,20 +231,20 @@ export default async function ModuleDetailPage({ params }: Props) {
               >
                 <span>{formattedDate}</span>
                 <span>·</span>
-                <span>{module.estimatedTime} min read</span>
+                <span>{learningModule.estimatedTime} min read</span>
                 <span>·</span>
                 <span style={{ textTransform: "capitalize" }}>
-                  {module.difficulty}
+                  {learningModule.difficulty}
                 </span>
                 <span>·</span>
-                <span>{module.lessons.length} lessons</span>
+                <span>{learningModule.lessons.length} lessons</span>
               </div>
             </div>
 
             {/* Share Button */}
             <ShareButton
-              title={module.title}
-              url={`https://satoshisandrands.com/learn/${module.slug}`}
+              title={learningModule.title}
+              url={`https://satoshisandrands.com/learn/${learningModule.slug}`}
             />
           </div>
 
@@ -259,13 +259,14 @@ export default async function ModuleDetailPage({ params }: Props) {
 
           {/* Lesson Content */}
           <LessonContent
-            contentHTML={module.contentHTML}
-            title={module.title}
-            lessons={module.lessons}
+            contentHTML={learningModule.contentHTML}
+            title={learningModule.title}
+            lessons={learningModule.lessons}
           />
 
+          {learningModule.sources && <section className="info-card"><h2>Sources and scope</h2><p>Updated {(learningModule.updatedAt ?? learningModule.publishedAt).toISOString().slice(0, 10)} · Published by <Link href="/about">SatoshisAndRands</Link>. Educational source check; no independent professional tax review is claimed.</p><ul>{learningModule.sources.map(source => <li key={source.url}><a href={source.url}>{source.title}</a></li>)}</ul><Link href="/methodology">Editorial method →</Link></section>}
           {/* Related Modules */}
-          <RelatedModules module={module} allModules={modules} />
+          <RelatedModules module={learningModule} allModules={modules} />
 
           {/* Navigation Footer */}
           <div
@@ -303,7 +304,7 @@ export default async function ModuleDetailPage({ params }: Props) {
                 color: "var(--muted)",
               }}
             >
-              Module {modules.indexOf(module) + 1} of {modules.length}
+              Module {modules.indexOf(learningModule) + 1} of {modules.length}
             </div>
           </div>
         </div>

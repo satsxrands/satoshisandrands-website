@@ -14,7 +14,7 @@ export default function TopNav() {
   const pathname = usePathname();
 
   return (
-    <nav
+    <nav className="brand-app-nav"
       style={{
         position: "fixed",
         top: 0,

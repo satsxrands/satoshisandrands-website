@@ -28,6 +28,11 @@ const nextConfig: NextConfig = {
   // Pin the workspace root: /Users/base has its own package-lock.json, which
   // Turbopack otherwise selects as root and then fails to resolve tailwindcss.
   turbopack: { root: __dirname },
+  async redirects() {
+    return ["www.satoshisandrands.com", "www.satoshisandrands.co.za", "satoshisandrands.co.za"].map(host => ({
+      source: "/:path*", has: [{type: "host" as const, value: host}], destination: "https://satoshisandrands.com/:path*", permanent: true,
+    }));
+  },
   async headers() {
     return [
       {

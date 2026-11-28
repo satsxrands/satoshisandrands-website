@@ -1,5 +1,6 @@
 "use client";
 
+import { trackAction } from "@/lib/analytics";
 import Link from "next/link";
 import type { Module } from "@/content/learn/modules";
 
@@ -18,8 +19,8 @@ export function ModuleCard({ module }: ModuleCardProps) {
   const borderColor = categoryColors[module.category];
 
   return (
-    <Link href={`/learn/${module.slug}`}>
-      <div
+    <Link href={`/learn/${module.slug}`} onClick={()=>trackAction("lesson_click","learn")}>
+      <div className="brand-card"
         style={{
           background: "var(--card)",
           border: "1px solid var(--border)",

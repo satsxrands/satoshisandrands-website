@@ -60,6 +60,7 @@ export default function BlogFilter({ articles }: { articles: Article[] }) {
           const color = CATEGORY_COLORS[article.category] ?? "var(--gold)";
           return (
             <Link
+              className="brand-card"
               key={article.slug}
               href={`/blog/${article.slug}`}
               style={{

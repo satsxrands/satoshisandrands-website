@@ -6,6 +6,16 @@ import { SectionHeader } from "@/components/brand/SectionHeader";
 import { ToolCard } from "@/components/brand/ToolCard";
 import { homepageTools } from "@/lib/homepage-tools";
 
+import type { Metadata } from "next";
+
+// Title, description and OG are inherited from the root layout. The only
+// thing the homepage lacked was a self-referential canonical: without one
+// Google picks its own, and on a sibling property it picked a US cinema
+// chain (see IH's /transnet-tenders, canonicalised to marcustheatres.com).
+export const metadata: Metadata = {
+  alternates: { canonical: "https://satoshisandrands.com/" },
+};
+
 export default function Home() {
   return (
     <div style={{ background: "var(--bg)", minHeight: "100vh", color: "var(--white)" }}>
@@ -77,8 +87,8 @@ export default function Home() {
             Guides
           </Link>
           <span className="nav-secondary" style={{ color: "var(--border)" }}>|</span>
-          <Link className="nav-secondary" href="/news" style={{ fontFamily: "var(--font-nunito), sans-serif", fontSize: 13, fontWeight: 800, color: "var(--muted)", textDecoration: "none", padding: "6px 16px" }}>
-            News
+          <Link className="nav-secondary" href="/learn" style={{ fontFamily: "var(--font-nunito), sans-serif", fontSize: 13, fontWeight: 800, color: "var(--muted)", textDecoration: "none", padding: "6px 16px" }}>
+            Learn
           </Link>
           <div className="nav-social" style={{ display: "flex", alignItems: "center", gap: 2 }}>
             <span className="nav-secondary" style={{ color: "var(--border)" }}>|</span>
@@ -108,6 +118,7 @@ export default function Home() {
         <div style={{ position: "relative", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 48, alignItems: "center", maxWidth: 1200, margin: "0 auto", padding: "96px 32px 36px" }}>
           <div>
             <BrandWordmark size="hero" />
+            <h1 style={{ marginTop: 24, fontFamily: "var(--font-bebas)", fontSize: 32, lineHeight: 1.15 }}>Crypto tax tools and education for South Africa</h1>
             <p style={{ marginTop: 24, color: "var(--white)", opacity: 0.85, fontSize: 18, lineHeight: 1.5, maxWidth: 420, fontFamily: "var(--font-nunito)" }}>
               South Africa&apos;s crypto tax tools and education hub. Built for SARS — in rands, plain English, free.
             </p>
@@ -116,10 +127,10 @@ export default function Home() {
             <div style={{ fontFamily: "var(--font-bebas)", fontSize: 32, letterSpacing: "0.02em", color: "var(--white)" }}>CGT CALCULATOR</div>
             <div style={{ color: "var(--muted)", marginTop: 8, fontSize: 13 }}>Calculate your South African CGT in seconds.</div>
             <div style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 8, padding: 12, marginTop: 16, color: "var(--muted)", fontFamily: "var(--font-space-mono)", fontSize: 12 }}>
-              Enter Gain (ZAR)
+              Combine annual proceeds, substantiated costs and losses to estimate additional tax in rands.
             </div>
             <Link href="/tax-tools/cgt" style={{ display: "inline-block", background: "var(--gold)", color: "var(--bg)", textDecoration: "none", borderRadius: "var(--radius-pill)", padding: "12px 24px", marginTop: 16, fontFamily: "var(--font-bebas)", fontSize: 16, letterSpacing: "0.08em" }}>
-              CALCULATE NOW
+              OPEN CGT CALCULATOR
             </Link>
           </div>
         </div>
@@ -216,7 +227,7 @@ export default function Home() {
                   lineHeight: 1.5,
                 }}
               >
-                Take a 2-minute quiz to determine your SARS classification before calculating tax. This answer changes everything.
+                Take a 2-minute quiz to explore classification factors before calculating tax. Use it to prepare questions for a practitioner.
               </p>
             </div>
             <span
@@ -236,6 +247,7 @@ export default function Home() {
         </Link>
       </section>
 
+      <Link href="/series/coffee-x-crypto" style={{display:"block",padding:"24px",color:"var(--gold)"}}>Continue Coffee × Crypto →</Link>
       {/* Footer */}
       <footer
         className="site-footer"

@@ -1,3 +1,4 @@
+import { PageIntro } from "@/components/brand/PageIntro";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -5,9 +6,11 @@ import { articles } from "@/content/blog/articles";
 import BlogFilter from "@/components/BlogFilter";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://satoshisandrands.com/blog" },
   title: "SA Crypto Tax Guides — SatoshisAndRands",
   description: "Free South African crypto tax guides. CARF, CGT calculator, ITR12 filing, trader vs investor classification. SARS 2026/27 brackets.",
   openGraph: {
+    url: "https://satoshisandrands.com/blog",
     title: "SA Crypto Tax Guides — SatoshisAndRands",
     images: [{ url: "/og-image.png", width: 1200, height: 630 }],
   },
@@ -38,7 +41,7 @@ export default function BlogIndex() {
 
       <div style={{ maxWidth: 800, margin: "0 auto", padding: "48px 40px 80px" }} className="market-content">
         {/* Header */}
-        <div style={{ marginBottom: 32 }}>
+        <PageIntro eyebrow="Guides / South Africa">
           <p style={{ fontFamily: "var(--font-nunito), sans-serif", fontSize: 11, fontWeight: 900, color: "var(--gold)", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 8 }}>
             Free Guides
           </p>
@@ -53,7 +56,7 @@ export default function BlogIndex() {
           <p style={{ fontFamily: "var(--font-nunito), sans-serif", fontSize: 14, fontWeight: 600, color: "var(--muted)" }}>
             Plain-English guides for South African crypto holders. SARS 2026/27 brackets. No fluff.
           </p>
-        </div>
+        </PageIntro>
 
         {/* Filterable article list */}
         <BlogFilter articles={sorted} />

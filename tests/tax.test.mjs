@@ -1,0 +1,17 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { estimateTax, normalTax, YEAR_RULES } from '../src/lib/tax/estimate.ts';
+const base={year:'2026/27',age:'under65',classification:'investor',otherIncome:400000,otherCapitalGains:0,otherCapitalLosses:0,broughtForwardLoss:0};
+const estimate=(gains,extra={})=>estimateTax({...base,disposals:gains.map(g=>({proceeds:Math.max(0,g),baseCost:Math.max(0,-g),sellingCosts:0})),...extra});
+const near=(actual,expected)=>assert.ok(Math.abs(actual-expected)<0.001,`${actual} != ${expected}`);
+test('annual exclusion applies once across disposals',()=>{const x=estimate([40000,40000]);near(x.addition,12000);near(x.additionalTax,3720);});
+test('other capital gains consume annual exclusion',()=>{near(estimate([40000],{otherCapitalGains:50000}).addition,16000);});
+test('current losses net off gains',()=>{near(estimate([120000,-30000]).addition,16000);});
+test('loss-year exclusion and prior assessed losses',()=>{const x=estimate([-80000],{year:'2025/26'});near(x.capitalLossCarryForward,40000);near(estimate([150000],{broughtForwardLoss:40000}).addition,24000);near(estimate([-80000],{broughtForwardLoss:10000}).capitalLossCarryForward,40000);});
+test('zero or small gain adds no tax',()=>{near(estimate([0]).additionalTax,0);near(estimate([50000]).additionalTax,0);});
+test('progressive band crossing',()=>{const x=estimate([75000],{otherIncome:240000});near(x.addition,10000);near(x.additionalTax,5100*.18+4900*.26);});
+test('fees and valid zero base cost',()=>{const x=estimateTax({...base,disposals:[{proceeds:100000,baseCost:0,sellingCosts:1000}]});near(x.addition,19600);});
+test('rebates and thresholds for both years and age groups',()=>{near(normalTax(99000,'2026/27','under65'),0);near(normalTax(245100,'2026/27','under65'),26300-2);near(normalTax(148216,'2025/26','65to74'),0);near(normalTax(171300,'2026/27','75plus'),0);});
+test('trader has no CGT exclusion and no automatic income offset for loss',()=>{near(estimate([80000],{classification:'trader'}).addition,80000);near(estimate([-80000],{classification:'trader'}).additionalTax,0);});
+test('all tax band boundaries are continuous',()=>{for(const [year,rules]of Object.entries(YEAR_RULES))for(const n of rules.thresholds){assert.ok(normalTax(n+.01,year,'under65')>=normalTax(n,year,'under65'));assert.ok(normalTax(n+.01,year,'under65')-normalTax(n-.01,year,'under65')<.02);}});
+test('reject negative, infinity and NaN',()=>{for(const n of [-1,Infinity,NaN])assert.throws(()=>estimate([100000],{otherIncome:n}),RangeError);});

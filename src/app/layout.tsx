@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Bebas_Neue, Space_Mono, Nunito } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
+import { PrivateAnalytics } from "@/components/PrivateAnalytics";
+import MobileMenu from "@/components/MobileMenu";
+import { SiteFooter } from "@/components/SiteFooter";
 import { JsonLd } from "@/components/JsonLd";
 import { NdebeleStripe } from "@/components/brand/NdebeleStripe";
 import "./globals.css";
@@ -14,7 +16,7 @@ const organizationJsonLd = {
   url: "https://satoshisandrands.com",
   logo: "https://satoshisandrands.com/satslogo.png",
   description:
-    "South Africa's crypto education and tax-tools platform. Free CGT calculator, trader/investor classifier, CARF compliance checker.",
+    "South Africa's crypto education and tax-tools platform. Free CGT calculator, trader/investor classifier, CARF record-readiness checklist.",
   areaServed: { "@type": "Country", name: "South Africa" },
   sameAs: [
     "https://instagram.com/satoshisandrands",
@@ -60,9 +62,19 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://satoshisandrands.com"),
   title: "SatoshisAndRands — Crypto Tax Tools for Mzansi",
   description:
-    "Free crypto tax tools for South Africans. CGT Calculator, Trader/Investor Classifier, and CARF Compliance Checker. No signup. No data stored.",
+    "Free crypto tax tools for South Africans. CGT Calculator, Trader/Investor Classifier, and CARF Record Checklist. No signup. Financial inputs stay in your browser.",
   verification: {
-    google: ["rSTYP9L4akRvzOI6WUdvakZBDKsWgQzDoPubCvO1mAI", "O3a_kNCetXDok92Nv5rCnh9AenNI4fsewB8d_fDd5hU"],
+    // Third token added 2026-08-20 for seo-marketing-agent@tunelo-inbox, the
+    // service account that already owns the RepoLens, GarageManager,
+    // Industrial Hub and Tunelo properties. Until it is verified here, this
+    // site is the only one in the portfolio with NO programmatic Search
+    // Console access — no impressions, no query data, no index coverage. The
+    // first two tokens belong to the human Google account and stay.
+    google: [
+      "rSTYP9L4akRvzOI6WUdvakZBDKsWgQzDoPubCvO1mAI",
+      "O3a_kNCetXDok92Nv5rCnh9AenNI4fsewB8d_fDd5hU",
+      "Nuu7aMQilo6-IYLDNvOw_aLcB13uBOh3YHZUUs4wDuY",
+    ],
   },
   icons: {
     icon: [
@@ -76,7 +88,7 @@ export const metadata: Metadata = {
   manifest: "/manifest.json",
   openGraph: {
     title: "SatoshisAndRands — Crypto Tax Tools for Mzansi",
-    description: "Free crypto tax tools for South African crypto holders. CGT Calculator, Trader Classifier, CARF Checker. No signup, no data stored.",
+    description: "Free crypto tax tools for South African crypto holders. CGT Calculator, Trader Classifier, CARF Checker. No signup. Financial inputs stay in your browser.",
     siteName: "SatoshisAndRands",
     url: "https://satoshisandrands.com",
     type: "website",
@@ -90,7 +102,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "SatoshisAndRands — Crypto Tax Tools for Mzansi",
-    description: "Free crypto tax tools for South African crypto holders. No signup, no data stored.",
+    description: "Free crypto tax tools for South African crypto holders. No signup. Financial inputs stay in your browser.",
     images: ["/og-image.png"],
   },
 };
@@ -109,9 +121,11 @@ export default function RootLayout({
         <JsonLd id="organization-jsonld" data={organizationJsonLd} />
         <JsonLd id="website-jsonld" data={websiteJsonLd} />
         <NdebeleStripe height={14} />
+        <MobileMenu />
         {children}
+        <SiteFooter global />
         <NdebeleStripe height={14} />
-        <Analytics />
+        <PrivateAnalytics />
       </body>
     </html>
   );

@@ -125,6 +125,7 @@ export default function TaxToolsIndex() {
           </Link>
         ))}
       </div>
+      <Link className="kit-cta-card" href="/crypto-tax-kit">Filing your own ITR12 this year? The SARS-ready crypto kit takes you through it step by step. <span>See the kit →</span></Link>
       <ToolArticleLinks toolPath="/tax-tools" />
     </div>
   );

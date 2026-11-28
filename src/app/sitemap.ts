@@ -52,6 +52,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: base, changeFrequency: "weekly", priority: 1 },
     { url: `${base}/tax-tools`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${base}/crypto-tax-kit`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/tax-tools/cgt`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/tax-tools/classifier`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/tax-tools/carf`, changeFrequency: "monthly", priority: 0.8 },

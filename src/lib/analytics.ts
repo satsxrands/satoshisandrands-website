@@ -1,5 +1,5 @@
 import { track } from "@vercel/analytics";
-export function trackAction(action: "tool_start" | "tool_complete" | "lesson_click" | "outbound_share", target: "cgt" | "classifier" | "carf" | "learn" | "share") {
+export function trackAction(action: "tool_start" | "tool_complete" | "lesson_click" | "outbound_share" | "kit_signup" | "kit_preorder", target: "cgt" | "classifier" | "carf" | "learn" | "share" | "kit") {
   if (typeof window === "undefined" || navigator.doNotTrack === "1") return;
   try { if (localStorage.getItem("satsxrands-analytics-opt-out") === "1") return; } catch { return; }
   const query=new URLSearchParams(window.location.search);

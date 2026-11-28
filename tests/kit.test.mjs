@@ -68,9 +68,10 @@ test('a short signing secret is rejected loudly when sealing', () => {
 import { confirmationEmail, EMAIL_LOGO_PATH } from '../src/lib/kitEmail.ts';
 const LINK = 'https://satoshisandrands.com/crypto-tax-kit/confirm#t=abc_DEF-123';
 const mail = confirmationEmail(LINK, 'https://satoshisandrands.com');
-test('confirmation email is branded: dark ground, gold, absolute logo URL with alt text', () => {
-  assert.ok(mail.html.includes('background:#0D0D0D'));
-  assert.ok(mail.html.includes('#F5A623'));
+test('confirmation email is branded: white body, orange header bar, absolute logo URL with alt text', () => {
+  assert.ok(mail.html.includes('<body style="margin:0;padding:0;background:#FFFFFF">'));
+  assert.ok(mail.html.includes('<td style="background:#F5A623;padding:14px 20px">'));
+  assert.ok(!mail.html.includes('#0D0D0D'));
   assert.ok(mail.html.includes(`src="https://satoshisandrands.com${EMAIL_LOGO_PATH}"`));
   assert.ok(/<img [^>]*alt="Satoshis &amp; Rands"/.test(mail.html));
 });

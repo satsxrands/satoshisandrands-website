@@ -37,3 +37,11 @@ test('general local feeds admit crypto coverage but exclude ordinary business an
   assert.deepEqual(items.map(item => item.title), stories.slice(4));
   assert.ok(items.every(item => item.category === 'SA'));
 });
+
+test('feed headlines and excerpts reach the page in house style: no dashes, no emoji', () => {
+  const xml = `<rss><channel><item><title>Bitcoin &mdash; rally holds \u{1F680} as ETFs add 2&#8211;3%</title><link>https://example.com/a</link><description>Prices — up ✅ again–today</description><pubDate>Fri, 02 Oct 2026 12:00:00 +0000</pubDate></item></channel></rss>`;
+  const [item] = parseRSS(xml, {source:'Test',url:'https://example.com/feed',category:'Market'});
+  assert.equal(item.title, 'Bitcoin, rally holds as ETFs add 2 to 3%');
+  assert.equal(item.excerpt, 'Prices, up again, today');
+  assert.doesNotMatch(item.title + item.excerpt, /[–—\u{1F300}-\u{1FAFF}☀-➿]/u);
+});

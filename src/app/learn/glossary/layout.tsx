@@ -3,12 +3,12 @@ import { JsonLd } from "@/components/JsonLd";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Crypto Dictionary — Glossary — SatoshisAndRands",
+  title: "Crypto Dictionary | Glossary | SatoshisAndRands",
   description:
     "Learn crypto and tax terms with simple and advanced definitions. South African context for Bitcoin, Ethereum, DeFi, security, and SARS tax guidance.",
   alternates: { canonical: "https://satoshisandrands.com/learn/glossary" },
   openGraph: {
-    title: "Crypto Dictionary — SatoshisAndRands",
+    title: "Crypto Dictionary | SatoshisAndRands",
     description:
       `Searchable glossary of ${glossaryTerms.length} crypto terms with simple, advanced, and South African context definitions.`,
     type: "website",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Crypto Dictionary — SatoshisAndRands",
+    title: "Crypto Dictionary | SatoshisAndRands",
     description:
       `Searchable glossary of ${glossaryTerms.length} crypto terms with SA context.`,
     images: ["/og-image.png"],

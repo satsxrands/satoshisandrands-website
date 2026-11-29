@@ -7,9 +7,10 @@ import Image from "next/image";
 import { ShareButton } from "@/components/ShareButton";
 
 import type { NewsData } from "@/lib/news-feed";
+import { InfoIcon } from "@/components/icons/LineIcons";
 
 const SENTIMENT_CONFIG = {
-  unavailable: {label:"Not scored",color:"var(--muted)",bg:"transparent",dot:"—"},
+  unavailable: {label:"Not scored",color:"var(--muted)",bg:"transparent",dot:"·"},
   bullish:  { label: "Bullish",  color: "var(--green)", bg: "rgba(6,214,160,0.12)",  dot: "▲" },
   bearish:  { label: "Bearish",  color: "var(--red)",   bg: "rgba(239,35,60,0.12)",  dot: "▼" },
   neutral:  { label: "Neutral",  color: "var(--muted)", bg: "rgba(136,136,136,0.1)", dot: "●" },
@@ -244,8 +245,9 @@ export default function NewsClient({initialData}:{initialData:NewsData|null}) {
 
         {/* Disclaimer */}
         <div style={{ marginTop: 32, padding: "16px 20px", background: "rgba(245,166,35,0.05)", border: "1px solid rgba(245,166,35,0.15)", borderRadius: 10 }}>
-          <p style={{ fontFamily: "var(--font-nunito), sans-serif", fontSize: 12, fontWeight: 700, color: "var(--muted)", lineHeight: 1.6 }}>
-            💡 News sourced from external publications. Not financial advice. Prices and developments can change rapidly.
+          <p style={{ fontFamily: "var(--font-nunito), sans-serif", fontSize: 12, fontWeight: 700, color: "var(--muted)", lineHeight: 1.6, display: "flex", gap: 10, alignItems: "flex-start" }}>
+            <span style={{ marginTop: 1 }}><InfoIcon size={16} color="var(--gold)" /></span>
+            <span>News sourced from external publications. Not financial advice. Prices and developments can change rapidly.</span>
           </p>
         </div>
       </div>

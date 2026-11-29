@@ -11,11 +11,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!learningModule) {
     return {
-      title: "Module Not Found — SatoshisAndRands",
+      title: "Module Not Found | SatoshisAndRands",
     };
   }
 
-  const title = `${learningModule.title} — Learn — SatoshisAndRands`;
+  const title = `${learningModule.title} | Learn | SatoshisAndRands`;
   const description = learningModule.description;
 
   return {

@@ -28,7 +28,7 @@ export default function CGTPage() {
     <form onSubmit={e=>{e.preventDefault();setSubmitted(true);if(ready)trackAction("tool_complete","cgt");}} onChange={()=>{resetResult();if(!started.current){started.current=true;trackAction("tool_start","cgt");}}}>
       <div className="form-grid">
         <label>Tax year<select value={year} onChange={e=>{setYear(e.target.value as TaxYear);resetResult();}}><option>2026/27</option><option>2025/26</option></select></label>
-        <label>Age at the end of the tax year<select value={age} onChange={e=>setAge(e.target.value as AgeBand)}><option value="under65">Under 65</option><option value="65to74">65–74</option><option value="75plus">75 or older</option></select></label>
+        <label>Age at the end of the tax year<select value={age} onChange={e=>setAge(e.target.value as AgeBand)}><option value="under65">Under 65</option><option value="65to74">65 to 74</option><option value="75plus">75 or older</option></select></label>
         <label>Tax treatment scenario<select value={classification} onChange={e=>{setClassification(e.target.value as "investor" | "trader");resetResult();}}><option value="investor">Capital disposals (investor)</option><option value="trader">Revenue profit (trader)</option></select></label>
         <label>Other taxable income for the year (ZAR)<input required type="number" min="0" step="any" value={otherIncome} onChange={e=>setOtherIncome(e.target.value)} placeholder="e.g. 400000" /></label>
       </div>

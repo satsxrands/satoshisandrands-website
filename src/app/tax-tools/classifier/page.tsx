@@ -3,6 +3,7 @@ import { PageIntro } from "@/components/brand/PageIntro";
 
 import { useState } from "react";
 import Link from "next/link";
+import { AlertIcon, BalanceIcon, CheckIcon, PulseIcon } from "@/components/icons/LineIcons";
 import { trackAction } from "@/lib/analytics";
 
 const QUESTIONS = [
@@ -21,8 +22,8 @@ const QUESTIONS = [
     question: "How long do you typically hold before selling?",
     options: [
       { label: "2+ years", score: 0 },
-      { label: "6–24 months", score: 1 },
-      { label: "1–6 months", score: 2 },
+      { label: "6 to 24 months", score: 1 },
+      { label: "1 to 6 months", score: 2 },
       { label: "Days or weeks", score: 3 },
     ],
   },
@@ -39,7 +40,7 @@ const QUESTIONS = [
     id: "strategy",
     question: "Do you use trading strategies, signals, or bots?",
     options: [
-      { label: "No — I buy and hold", score: 0 },
+      { label: "No, I buy and hold", score: 0 },
       { label: "Sometimes", score: 1 },
       { label: "Yes, actively", score: 3 },
     ],
@@ -48,9 +49,9 @@ const QUESTIONS = [
     id: "income",
     question: "What % of your income comes from crypto trading?",
     options: [
-      { label: "0% — crypto is a side investment", score: 0 },
+      { label: "0%, crypto is a side investment", score: 0 },
       { label: "Less than 25%", score: 1 },
-      { label: "25–75%", score: 2 },
+      { label: "25 to 75%", score: 2 },
       { label: "More than 75%", score: 3 },
     ],
   },
@@ -65,7 +66,7 @@ function getResult(score: number, answered: number) {
       verdict: "Capital indicators",
       tag: "Discuss capital treatment",
       color: "var(--green)",
-      icon: "✓",
+      icon: "capital" as const,
       description:
         "Your answers show more capital indicators in this educational scoring guide. This is not a SARS determination. Review intent and the facts of each activity with a practitioner before selecting capital treatment.",
     };
@@ -75,7 +76,7 @@ function getResult(score: number, answered: number) {
       verdict: "Borderline",
       tag: "Consult a Professional",
       color: "var(--gold)",
-      icon: "~",
+      icon: "mixed" as const,
       description:
         "Your profile shows mixed signals. SARS could classify you as either investor or trader depending on intent and conduct. A registered tax practitioner can help you document your position before filing.",
     };
@@ -84,7 +85,7 @@ function getResult(score: number, answered: number) {
     verdict: "Revenue indicators",
     tag: "Discuss revenue treatment",
     color: "var(--red)",
-    icon: "⚡",
+    icon: "revenue" as const,
     description:
       "Your answers show more revenue indicators in this educational scoring guide. This does not settle the treatment of every holding or activity. Review intent, allowable expenses and the relevant facts with a practitioner.",
   };
@@ -189,7 +190,7 @@ export default function ClassifierPage() {
                       onClick={() => { const next = { ...answers, [q.id]: opt.score }; if (answered === 0) trackAction("tool_start", "classifier"); if (!result && Object.keys(next).length === QUESTIONS.length) trackAction("tool_complete", "classifier"); setAnswers(next); }}
                       style={optionStyle(isSel, "var(--green)")}
                     >
-                      {isSel ? "✓ " : ""}{opt.label}
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>{isSel ? <CheckIcon size={16} /> : null}{opt.label}</span>
                     </button>
                   );
                 })}
@@ -211,7 +212,9 @@ export default function ClassifierPage() {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 16 }}>
-            <span style={{ fontSize: 36 }}>{result.icon}</span>
+            <span style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 56, height: 56, borderRadius: 12, flexShrink: 0, color: result.color, background: `color-mix(in srgb, ${result.color} 12%, transparent)`, border: `1px solid color-mix(in srgb, ${result.color} 28%, transparent)` }}>
+              {result.icon === "capital" ? <CheckIcon size={28} /> : result.icon === "mixed" ? <BalanceIcon size={28} /> : <PulseIcon size={28} />}
+            </span>
             <div>
               <div
                 style={{
@@ -260,9 +263,13 @@ export default function ClassifierPage() {
               background: "rgba(255,255,255,0.03)",
               borderRadius: 6,
               marginBottom: 16,
+              display: "flex",
+              gap: 8,
+              alignItems: "flex-start",
             }}
           >
-            ⚠️ This is a guide only — not a legal determination. SARS assesses each case individually based on facts and intent.
+            <span style={{ marginTop: 1 }}><AlertIcon size={14} color="var(--gold)" /></span>
+            <span>This is a guide only, not a legal determination. SARS assesses each case individually based on facts and intent.</span>
           </p>
           <Link
             href="/tax-tools/cgt"

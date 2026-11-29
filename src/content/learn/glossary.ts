@@ -67,7 +67,7 @@ export const glossaryTerms: DictTerm[] = [
     advancedDefinition:
       "A blockchain network supporting Turing-complete smart contracts, enabling decentralized applications (dApps). Uses EVM (Ethereum Virtual Machine) for contract execution and ETH as its native token.",
     example:
-      "On Ethereum, you can create a contract that automatically pays you when certain conditions are met—no lawyer needed.",
+      "On Ethereum, you can create a contract that automatically pays you when certain conditions are met, with no lawyer needed.",
     saContext:
       "Ethereum tokens (including staking rewards and DeFi yields) are taxable in South Africa as either income or capital gains.",
     relatedTerms: ["smart-contract", "evm", "staking", "defi"],
@@ -105,11 +105,11 @@ export const glossaryTerms: DictTerm[] = [
     term: "Private Key",
     category: "Crypto 101",
     simpleDefinition:
-      "A secret code that proves you own your cryptocurrency. Never share it—anyone with it can steal your coins.",
+      "A secret code that proves you own your cryptocurrency. Never share it: anyone with it can steal your coins.",
     advancedDefinition:
       "A cryptographic secret (typically 256-bit) used to sign transactions and prove ownership. Private keys should never be exposed; their compromise results in loss of funds.",
     example:
-      "Your private key is like your bank PIN, but worse—if someone gets it, they can empty your account instantly and permanently.",
+      "Your private key is like your bank PIN, but worse: if someone gets it, they can empty your account instantly and permanently.",
     saContext:
       "Losing your private key means losing access to your crypto forever. Back them up securely (hardware wallet, safety deposit box, encrypted storage).",
     relatedTerms: ["public-key", "seed-phrase", "wallet"],
@@ -119,11 +119,11 @@ export const glossaryTerms: DictTerm[] = [
     term: "Public Key",
     category: "Crypto 101",
     simpleDefinition:
-      "A code you can share with anyone. It's like your bank account number—people use it to send you crypto, but can't take it from you.",
+      "A code you can share with anyone. It's like your bank account number. People use it to send you crypto, but can't take it from you.",
     advancedDefinition:
       "The publicly derivable counterpart to a private key, used to verify transaction signatures. Public keys are safe to share and cannot be used to spend funds.",
     example:
-      "Your public key generates your wallet address. You can give your address to anyone, and they can send you Bitcoin—they can't steal from you.",
+      "Your public key generates your wallet address. You can give your address to anyone, and they can send you Bitcoin, but they can't steal from you.",
     saContext:
       "Keep records linking your wallet addresses to transactions. What you must provide to SARS depends on the return or specific request; an address is not a substitute for transaction records.",
     relatedTerms: ["private-key", "address", "signature"],
@@ -135,7 +135,7 @@ export const glossaryTerms: DictTerm[] = [
     simpleDefinition:
       "A code that identifies where your cryptocurrency lives on the blockchain. Like your mailing address for crypto.",
     advancedDefinition:
-      "A hashed representation of a public key, serving as the destination for blockchain transactions. Bitcoin addresses are 26–35 alphanumeric characters; Ethereum addresses are 42 characters (0x...).",
+      "A hashed representation of a public key, serving as the destination for blockchain transactions. Bitcoin addresses are 26 to 35 alphanumeric characters; Ethereum addresses are 42 characters (0x...).",
     example:
       "A Bitcoin address looks like: 1A1z7agoat7SfNxBqbBNr6Jzqau6d7Cxpq. You give this to people who want to send you Bitcoin.",
     saContext:
@@ -147,7 +147,7 @@ export const glossaryTerms: DictTerm[] = [
     term: "Seed Phrase (Recovery Phrase)",
     category: "Crypto 101",
     simpleDefinition:
-      "A list of 12 or 24 simple words that can regenerate your entire wallet. Write it down and store it safely—never online.",
+      "A list of 12 or 24 simple words that can regenerate your entire wallet. Write it down and store it safely, never online.",
     advancedDefinition:
       "A BIP-39 mnemonic code that derives the master seed for hierarchical deterministic (HD) wallet generation. A 12-word phrase has ~128 bits of entropy.",
     example:
@@ -211,7 +211,7 @@ export const glossaryTerms: DictTerm[] = [
     example:
       "A group buys a small altcoin cheap, hypes it on social media, drives the price up 10x, then sells everything. The price crashes and newcomers lose money.",
     saContext:
-      "Pump and dump schemes are illegal in South Africa. Be cautious of coins hyped by celebrities or 'insider groups'—if it sounds too good, it probably is.",
+      "Pump and dump schemes are illegal in South Africa. Be cautious of coins hyped by celebrities or 'insider groups'. If it sounds too good, it probably is.",
     relatedTerms: ["fomo", "rug-pull", "bagholding"],
   },
   {
@@ -325,7 +325,7 @@ export const glossaryTerms: DictTerm[] = [
     example:
       "You log into Luno with your password. Then it asks for a 6-digit code from Google Authenticator. Someone without your phone can't log in.",
     saContext:
-      "Always enable 2FA on South African crypto exchanges. Use authenticator apps (Authy, Google Authenticator), not SMS if possible—SMS can be intercepted.",
+      "Always enable 2FA on South African crypto exchanges. Use authenticator apps (Authy, Google Authenticator), not SMS if possible. SMS can be intercepted.",
     relatedTerms: ["authentication", "sim-swap", "password-manager"],
   },
   {
@@ -339,7 +339,7 @@ export const glossaryTerms: DictTerm[] = [
     example:
       "Ledger and Trezor are hardware wallets. You connect to your computer to send crypto, but your private key never touches the internet.",
     saContext:
-      "Hardware wallets are the gold standard for storing large amounts of crypto in South Africa. Cost R1,000–R3,000 but worth it for security.",
+      "Hardware wallets are the gold standard for storing large amounts of crypto in South Africa. Cost R1,000 to R3,000 but worth it for security.",
     relatedTerms: ["cold-storage", "seed-phrase", "offline-wallet"],
   },
   {
@@ -409,7 +409,7 @@ export const glossaryTerms: DictTerm[] = [
     advancedDefinition:
       "An asset held primarily for investment purposes. If held for investment (not trading), gains are capital gains (CGT applies). If held for trading, gains are trading income (income tax applies).",
     example:
-      "You buy Bitcoin and hold for 5 years—SARS likely treats it as a capital asset, and you pay CGT on the gain. If you trade frequently, SARS might call it trading income.",
+      "You buy Bitcoin and hold for 5 years: SARS likely treats it as a capital asset, and you pay CGT on the gain. If you trade frequently, SARS might call it trading income.",
     saContext:
       "SARS looks at your intention when you buy. Hold-to-value = capital asset (CGT). Frequent buying/selling = trading income (income tax, higher rate). Document your intent.",
     relatedTerms: ["cgt", "trading-income", "long-term-holding"],

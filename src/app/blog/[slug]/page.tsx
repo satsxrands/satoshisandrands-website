@@ -6,6 +6,7 @@ import Image from "next/image";
 import { articles, getArticle } from "@/content/blog/articles";
 import { ShareButton } from "@/components/ShareButton";
 import { JsonLd } from "@/components/JsonLd";
+import { AlertIcon } from "@/components/icons/LineIcons";
 
 export async function generateStaticParams() {
   return articles.map((a) => ({ slug: a.slug }));
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const article = getArticle(slug);
   if (!article) return {};
   return {
-    title: `${article.title} — SatoshisAndRands`,
+    title: `${article.title} | SatoshisAndRands`,
     description: article.excerpt,
     alternates: { canonical: `https://satoshisandrands.com/blog/${slug}` },
     openGraph: {
@@ -140,8 +141,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         <section className="info-card" aria-labelledby="article-sources"><h2 id="article-sources">Sources and scope</h2><ul>{article.sources.map(source => <li key={source.url}><a href={source.url}>{source.title}</a></li>)}</ul><p><Link href="/methodology">Editorial method and correction policy →</Link></p></section>
         {/* Disclaimer */}
         <div style={{ padding: "16px 20px", background: "rgba(245,166,35,0.05)", border: "1px solid rgba(245,166,35,0.15)", borderRadius: 10, marginBottom: 40 }}>
-          <p style={{ fontFamily: "var(--font-nunito), sans-serif", fontSize: 12, fontWeight: 700, color: "var(--muted)", lineHeight: 1.6 }}>
-            ⚠️ This guide is for general information only. It is not tax advice. Consult a registered tax practitioner before filing your ITR12.
+          <p style={{ fontFamily: "var(--font-nunito), sans-serif", fontSize: 12, fontWeight: 700, color: "var(--muted)", lineHeight: 1.6, display: "flex", gap: 10, alignItems: "flex-start" }}>
+            <span style={{ marginTop: 1 }}><AlertIcon size={16} color="var(--gold)" /></span>
+            <span>This guide is for general information only. It is not tax advice. Consult a registered tax practitioner before filing your ITR12.</span>
           </p>
         </div>
 

@@ -6,7 +6,7 @@ import { CgtIcon, ClassifierIcon, CarfIcon } from "@/components/TaxToolIcons";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://satoshisandrands.com/tax-tools" },
-  title: "Free Crypto Tax Tools for South Africa — SatoshisAndRands",
+  title: "Free Crypto Tax Tools for South Africa | SatoshisAndRands",
   description:
     "Three free crypto tax tools for South African crypto records and estimates: CGT Calculator, Trader vs Investor Classifier, and CARF Record Checklist. No signup. Financial inputs stay in your browser.",
   openGraph: {
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 const tools = [
   {
     href: "/tax-tools/classifier",
-    icon: <ClassifierIcon size={32} />,
+    icon: <ClassifierIcon size={28} />,
     color: "var(--green)",
     title: "Trader Classifier",
     desc: "5-question quiz to explore capital and revenue indicators; not a SARS determination.",
@@ -29,14 +29,14 @@ const tools = [
   },
   {
     href: "/tax-tools/cgt",
-    icon: <CgtIcon size={32} />,
+    icon: <CgtIcon size={28} />,
     color: "var(--gold)",
     title: "CGT Calculator",
     desc: "Calculate your capital gains tax on crypto using SARS 2026/27 brackets. Investor and trader paths.",
   },
   {
     href: "/tax-tools/carf",
-    icon: <CarfIcon size={32} />,
+    icon: <CarfIcon size={28} />,
     color: "var(--red)",
     title: "CARF Checker",
     desc: "Review your records and tax preparation. Understand the CARF reporting timeline.",
@@ -80,9 +80,10 @@ export default function TaxToolsIndex() {
               borderRadius: 12,
               padding: "20px 24px",
               textDecoration: "none",
-            }}
+              ["--tool" as string]: t.color,
+            } as React.CSSProperties}
           >
-            <span style={{ flexShrink: 0, marginTop: 2, display: "flex" }}>{t.icon}</span>
+            <span style={{ flexShrink: 0, display: "flex" }}>{t.icon}</span>
             <div style={{ flex: 1 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
                 <h3

@@ -4,7 +4,7 @@ import { HeroPanel } from "@/components/brand/HeroPanel";
 import { ToolCard } from "@/components/brand/ToolCard";
 import { SectionHeader } from "@/components/brand/SectionHeader";
 import { PrimaryNav } from "@/components/brand/PrimaryNav";
-import { CgtIcon, ClassifierIcon, CarfIcon, NewsIcon } from "@/components/TaxToolIcons";
+import { CgtIcon, ClassifierIcon, CarfIcon, NewsIcon, MarketIcon } from "@/components/TaxToolIcons";
 
 export const metadata = { robots: { index: false, follow: false } };
 
@@ -13,7 +13,7 @@ export default function DesignSystemPreview() {
     <main style={{ background: "var(--bg)", color: "var(--white)", minHeight: "100vh", padding: "48px 32px", fontFamily: "var(--font-nunito)" }}>
       <PrimaryNav />
       <h1 style={{ fontFamily: "var(--font-bebas)", fontSize: 48, letterSpacing: "0.02em" }}>
-        Stitch Redesign — Design System Preview
+        Stitch Redesign: Design System Preview
       </h1>
       <p style={{ color: "var(--muted)", marginTop: 8 }}>
         Hidden route. Compare against /tmp/stitch-satsxrands/screen.png.
@@ -81,11 +81,11 @@ export default function DesignSystemPreview() {
         <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 16 }}>
           <ToolCard href="/tax-tools/classifier" icon={<ClassifierIcon size={32} />} accent="var(--gold)" title="TRADER CLASSIFIER" desc="5-question quiz: SARS investor vs trader." />
           <ToolCard href="/tax-tools/carf" icon={<CarfIcon size={32} />} accent="var(--red)" title="CARD CHECKER" desc="CARF compliance risk check." />
-          <ToolCard href="/market" icon={<CgtIcon size={32} />} accent="var(--accent-blue)" title="LIVE MARKET DATA" desc="BTC/ZAR, ETH/ZAR, SOL — live." />
+          <ToolCard href="/market" icon={<MarketIcon size={32} />} accent="var(--accent-blue)" title="LIVE MARKET DATA" desc="BTC/ZAR, ETH/ZAR, SOL, live." />
           <ToolCard href="/news" icon={<NewsIcon size={32} />} accent="var(--green)" title="SA CRYPTO NEWS" desc="Published source headlines with clear dates." />
         </div>
       </section>
-      <section id="nav" style={{ marginTop: 48 }}>Primary nav — placeholder</section>
+      <section id="nav" style={{ marginTop: 48 }}>Primary nav (placeholder)</section>
       <section id="mockup-recreation" style={{ marginTop: 96 }}>
         <h2 style={{ fontFamily: "var(--font-bebas)", fontSize: 28, letterSpacing: "0.04em", marginBottom: 16 }}>
           Full Mockup Recreation
@@ -107,7 +107,7 @@ export default function DesignSystemPreview() {
             <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 16, maxWidth: 1200, margin: "0 auto" }}>
               <ToolCard href="/tax-tools/classifier" icon={<ClassifierIcon size={32} />} accent="var(--gold)" title="TRADER CLASSIFIER" desc="5-question quiz: SARS investor vs trader." />
               <ToolCard href="/tax-tools/carf" icon={<CarfIcon size={32} />} accent="var(--red)" title="CARD CHECKER" desc="CARF compliance risk check." />
-              <ToolCard href="/market" icon={<CgtIcon size={32} />} accent="var(--accent-blue)" title="LIVE MARKET DATA" desc="BTC/ZAR, ETH/ZAR, SOL — live." />
+              <ToolCard href="/market" icon={<MarketIcon size={32} />} accent="var(--accent-blue)" title="LIVE MARKET DATA" desc="BTC/ZAR, ETH/ZAR, SOL, live." />
               <ToolCard href="/news" icon={<NewsIcon size={32} />} accent="var(--green)" title="SA CRYPTO NEWS" desc="Published source headlines with clear dates." />
             </div>
           </div>

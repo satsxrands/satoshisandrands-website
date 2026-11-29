@@ -18,7 +18,7 @@ export function GET() {
 
   const body = `# SatoshisAndRands
 
-> South Africa's free crypto education and tax-tools platform. CGT calculator, trader/investor classifier, CARF record-readiness checklist, and plain-English guides — all built for SARS rules and the SA market.
+> South Africa's free crypto education and tax-tools platform. CGT calculator, trader/investor classifier, CARF record-readiness checklist, and plain-English guides, all built for SARS rules and the SA market.
 
 This file follows the llms.txt convention (https://llmstxt.org/). It points AI assistants to the canonical, citable resources on this site.
 

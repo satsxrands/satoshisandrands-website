@@ -4,14 +4,15 @@ import Link from "next/link";
 import Image from "next/image";
 import { articles } from "@/content/blog/articles";
 import BlogFilter from "@/components/BlogFilter";
+import { InfoIcon } from "@/components/icons/LineIcons";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://satoshisandrands.com/blog" },
-  title: "SA Crypto Tax Guides — SatoshisAndRands",
+  title: "SA Crypto Tax Guides | SatoshisAndRands",
   description: "Free South African crypto tax guides. CARF, CGT calculator, ITR12 filing, trader vs investor classification. SARS 2026/27 brackets.",
   openGraph: {
     url: "https://satoshisandrands.com/blog",
-    title: "SA Crypto Tax Guides — SatoshisAndRands",
+    title: "SA Crypto Tax Guides | SatoshisAndRands",
     images: [{ url: "/og-image.png", width: 1200, height: 630 }],
   },
   twitter: { card: "summary_large_image", images: ["/og-image.png"] },
@@ -63,8 +64,9 @@ export default function BlogIndex() {
 
         {/* Disclaimer */}
         <div style={{ marginTop: 40, padding: "16px 20px", background: "rgba(245,166,35,0.05)", border: "1px solid rgba(245,166,35,0.15)", borderRadius: 10 }}>
-          <p style={{ fontFamily: "var(--font-nunito), sans-serif", fontSize: 12, fontWeight: 700, color: "var(--muted)", lineHeight: 1.6 }}>
-            💡 These guides are for general information only. They are not tax advice. Consult a registered tax practitioner before filing.
+          <p style={{ fontFamily: "var(--font-nunito), sans-serif", fontSize: 12, fontWeight: 700, color: "var(--muted)", lineHeight: 1.6, display: "flex", gap: 10, alignItems: "flex-start" }}>
+            <span style={{ marginTop: 1 }}><InfoIcon size={16} color="var(--gold)" /></span>
+            <span>These guides are for general information only. They are not tax advice. Consult a registered tax practitioner before filing.</span>
           </p>
         </div>
       </div>

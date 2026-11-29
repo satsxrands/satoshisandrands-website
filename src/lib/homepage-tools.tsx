@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ClassifierIcon, CarfIcon, CgtIcon, NewsIcon } from "@/components/TaxToolIcons";
+import { ClassifierIcon, CarfIcon, MarketIcon, NewsIcon } from "@/components/TaxToolIcons";
 
 export type HomepageTool = {
   href: string;
@@ -13,7 +13,7 @@ export const homepageTools: HomepageTool[] = [
   {
     href: "/tax-tools/classifier",
     icon: <ClassifierIcon size={32} />,
-    accent: "var(--gold)",
+    accent: "var(--green)",
     title: "TRADER CLASSIFIER",
     desc: "Explore capital versus revenue indicators.",
   },
@@ -26,15 +26,15 @@ export const homepageTools: HomepageTool[] = [
   },
   {
     href: "/market",
-    icon: <CgtIcon size={32} />,
+    icon: <MarketIcon size={32} />,
     accent: "var(--accent-blue)",
     title: "LIVE MARKET DATA",
-    desc: "BTC/ZAR, ETH/ZAR, SOL — live every 60 sec.",
+    desc: "BTC/ZAR, ETH/ZAR, SOL, live every 60 sec.",
   },
   {
     href: "/news",
     icon: <NewsIcon size={32} />,
-    accent: "var(--green)",
+    accent: "var(--gold)",
     title: "SA CRYPTO NEWS",
     desc: "Source headlines, refreshed every 15 min.",
   },

@@ -5,6 +5,7 @@ import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { BtcIcon, EthIcon, SolIcon, XrpIcon, BnbIcon } from "@/components/CoinIcons";
+import { InfoIcon } from "@/components/icons/LineIcons";
 
 const COIN_ICONS: Record<string, React.ReactNode> = {
   BTC: <BtcIcon size={22} />,
@@ -151,7 +152,7 @@ export default function MarketClient({initialData}:{initialData:MarketData|null}
 
         {error && (
           <div style={{ textAlign: "center", padding: "80px 0" }}>
-            <p style={{ fontFamily: "var(--font-space-mono), monospace", fontSize: 13, color: "var(--red)" }}>Latest refresh unavailable — retrying in {countdown}s. Any figures shown are the last available snapshot.</p>
+            <p style={{ fontFamily: "var(--font-space-mono), monospace", fontSize: 13, color: "var(--red)" }}>Latest refresh unavailable. Retrying in {countdown}s. Any figures shown are the last available snapshot.</p>
           </div>
         )}
 
@@ -243,10 +244,11 @@ export default function MarketClient({initialData}:{initialData:MarketData|null}
 
             {/* SARS note */}
             <div style={{ marginTop: 32, padding: "16px 20px", background: "rgba(245,166,35,0.05)", border: "1px solid rgba(245,166,35,0.15)", borderRadius: 10 }}>
-              <p style={{ fontFamily: "var(--font-nunito), sans-serif", fontSize: 12, fontWeight: 700, color: "var(--muted)", lineHeight: 1.6 }}>
-                💡 <strong style={{ color: "var(--gold)" }}>SARS taxes gains in ZAR</strong> — even if you hold in crypto. Use the{" "}
+              <p style={{ fontFamily: "var(--font-nunito), sans-serif", fontSize: 12, fontWeight: 700, color: "var(--muted)", lineHeight: 1.6, display: "flex", gap: 10, alignItems: "flex-start" }}>
+                <span style={{ marginTop: 1 }}><InfoIcon size={16} color="var(--gold)" /></span>
+                <span><strong style={{ color: "var(--gold)" }}>SARS taxes gains in ZAR</strong>, even if you hold in crypto. Use the{" "}
                 <Link href="/tax-tools/cgt" style={{ color: "var(--gold)" }}>CGT Calculator</Link>{" "}
-                to estimate your tax on these prices. Prices refreshed every 60 seconds via CoinMarketCap.
+                to estimate your tax on these prices. Prices refreshed every 60 seconds via CoinMarketCap.</span>
               </p>
             </div>
           </>

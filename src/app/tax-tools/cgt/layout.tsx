@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://satoshisandrands.com/tax-tools/cgt" },
-  title: "Crypto CGT Calculator South Africa — SatoshisAndRands",
+  title: "Crypto CGT Calculator South Africa | SatoshisAndRands",
   description:
     "Estimate annual additional tax for South African crypto activity. Choose 2025/26 or 2026/27, aggregate disposals, fees and capital losses, and apply age rebates.",
   openGraph: {

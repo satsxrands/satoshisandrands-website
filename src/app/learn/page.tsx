@@ -6,6 +6,7 @@ import { glossaryTerms } from "@/content/learn/glossary";
 import { useState } from "react";
 import { modules, getCategories, type Category } from "@/content/learn/modules";
 import { ModuleGrid } from "@/components/ModuleGrid";
+import { BookIcon } from "@/components/icons/LineIcons";
 
 export default function LearnPage() {
   const [activeCategory, setActiveCategory] = useState<Category | "All">("All");
@@ -216,7 +217,8 @@ export default function LearnPage() {
             e.currentTarget.style.color = "var(--green)";
           }}
         >
-          📚 Crypto Dictionary
+          <BookIcon size={18} />
+          Crypto Dictionary
           <span style={{ fontSize: "12px", opacity: 0.8 }}>
             {glossaryTerms.length} terms with SA context
           </span>

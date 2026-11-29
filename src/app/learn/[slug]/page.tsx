@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!learningModule) return {};
   const url = `https://satoshisandrands.com/learn/${learningModule.slug}`;
   return {
-    title: `${learningModule.title} — SatoshisAndRands Learn`,
+    title: `${learningModule.title} | SatoshisAndRands Learn`,
     description: learningModule.description,
     alternates: { canonical: url },
     openGraph: {

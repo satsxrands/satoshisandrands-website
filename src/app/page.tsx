@@ -120,7 +120,7 @@ export default function Home() {
             <BrandWordmark size="hero" />
             <h1 style={{ marginTop: 24, fontFamily: "var(--font-bebas)", fontSize: 32, lineHeight: 1.15 }}>Crypto tax tools and education for South Africa</h1>
             <p style={{ marginTop: 24, color: "var(--white)", opacity: 0.85, fontSize: 18, lineHeight: 1.5, maxWidth: 420, fontFamily: "var(--font-nunito)" }}>
-              South Africa&apos;s crypto tax tools and education hub. Built for SARS — in rands, plain English, free.
+              South Africa&apos;s crypto tax tools and education hub. Built for SARS: in rands, plain English, free.
             </p>
           </div>
           <div style={{ background: "var(--card)", border: "1px solid var(--card-border)", borderRadius: "var(--radius-card)", padding: 32, boxShadow: "var(--shadow-card)" }}>
@@ -147,7 +147,7 @@ export default function Home() {
                   MACHINES CAN PAY EACH OTHER NOW
                 </h2>
                 <p style={{ fontFamily: "var(--font-nunito), sans-serif", fontSize: 13.5, fontWeight: 600, color: "var(--muted)", lineHeight: 1.5, margin: "4px 0 0" }}>
-                  The 30-year-old web error code that stablecoins finally switched on — see the live South African example.
+                  The 30-year-old web error code that stablecoins finally switched on. See the live South African example.
                 </p>
               </div>
             </div>
@@ -172,7 +172,7 @@ export default function Home() {
       <section className="v2-platform" style={{ padding: "64px 32px", background: "var(--bg)" }}>
         <SectionHeader eyebrow="Platform" title="THE FULL PLATFORM" />
         <p style={{ maxWidth: 560, margin: "16px auto 0", textAlign: "center", color: "var(--muted)", fontFamily: "var(--font-nunito)", fontSize: 15, lineHeight: 1.6 }}>
-          Beyond the tools — a free education hub built for South African crypto holders.
+          Beyond the tools: a free education hub built for South African crypto holders.
         </p>
         <div style={{ maxWidth: 720, margin: "32px auto 0" }}>
           <Link href="/learn" style={{ textDecoration: "none", color: "inherit", display: "block" }}>

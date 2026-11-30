@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bebas_Neue, Space_Mono, Nunito } from "next/font/google";
+import { Bebas_Neue, Space_Mono, Nunito, Inter } from "next/font/google";
 import { PrivateAnalytics } from "@/components/PrivateAnalytics";
 import MobileMenu from "@/components/MobileMenu";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -55,6 +55,13 @@ const nunito = Nunito({
   weight: ["400", "600", "800", "900"],
   subsets: ["latin"],
   variable: "--font-nunito",
+  display: "swap",
+});
+
+const inter = Inter({
+  weight: ["500", "600", "800"],
+  subsets: ["latin"],
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -116,7 +123,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${bebasNeue.variable} ${spaceMono.variable} ${nunito.variable} h-full`}
+      className={`${bebasNeue.variable} ${spaceMono.variable} ${nunito.variable} ${inter.variable} h-full`}
     >
       <body className="min-h-full">
         <JsonLd id="organization-jsonld" data={organizationJsonLd} />

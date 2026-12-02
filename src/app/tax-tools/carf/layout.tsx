@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/JsonLd";
+import { webApplicationSchema } from "@/lib/seo/schema";
 import { ToolArticleLinks } from "@/components/ToolArticleLinks";
 import type { Metadata } from "next";
 
@@ -19,6 +21,7 @@ export const metadata: Metadata = {
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <>
+      <JsonLd id="tool-webapp-jsonld" data={webApplicationSchema({ name: "CARF Record Checklist", path: "/tax-tools/carf", description: "Free checklist to review crypto record readiness and CARF reporting dates for South Africans. Not an audit-risk predictor and not tax advice." })} />
       {children}
       <ToolArticleLinks toolPath="/tax-tools/carf" />
     </>

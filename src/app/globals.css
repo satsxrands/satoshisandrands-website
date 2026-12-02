@@ -321,3 +321,14 @@ body {
 .hv2-sec h2,.hv2-kit h2{font-size:36px}
 }
 @media(prefers-reduced-motion:reduce){.hv2 *{transition:none!important}}
+
+/* Comparison table: stacked cards on narrow screens so the page never scrolls sideways */
+@media (max-width: 720px) {
+  .article-body .compare-table, .article-body .compare-table tbody, .article-body .compare-table tr, .article-body .compare-table td { display: block; width: 100%; }
+  .article-body .compare-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .article-body .compare-table tr { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 8px 14px; margin-bottom: 14px; }
+  .article-body .compare-table td { border-bottom: 1px solid var(--border); padding: 8px 0; font-family: var(--font-nunito), sans-serif; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+  .article-body .compare-table td:last-child { border-bottom: none; }
+  .article-body .compare-table td::before { content: attr(data-label); display: block; font-size: 10px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .article-body .compare-table td:first-child { color: var(--gold); font-weight: 900; }
+}

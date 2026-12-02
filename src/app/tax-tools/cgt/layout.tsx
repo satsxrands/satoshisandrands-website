@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/JsonLd";
+import { webApplicationSchema } from "@/lib/seo/schema";
 import { ToolArticleLinks } from "@/components/ToolArticleLinks";
 import type { Metadata } from "next";
 
@@ -19,6 +21,7 @@ export const metadata: Metadata = {
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <>
+      <JsonLd id="tool-webapp-jsonld" data={webApplicationSchema({ name: "Crypto CGT Calculator South Africa", path: "/tax-tools/cgt", description: "Free estimator for additional tax on crypto disposals using SARS 2025/26 and 2026/27 brackets. Runs in your browser, no signup. Educational estimate, not tax advice." })} />
       {children}
       <ToolArticleLinks toolPath="/tax-tools/cgt" />
     </>

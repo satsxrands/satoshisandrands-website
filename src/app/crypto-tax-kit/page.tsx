@@ -4,6 +4,8 @@ import { PageIntro } from "@/components/brand/PageIntro";
 import { KitSignupForm } from "@/components/KitSignupForm";
 import { PreorderButton } from "@/components/PreorderButton";
 import { KIT, KIT_CONTENTS, preorderUrl } from "@/lib/kit";
+import { JsonLd } from "@/components/JsonLd";
+import { kitProductSchema } from "@/lib/seo/schema";
 import { taxSources } from "@/content/sources";
 
 export const metadata: Metadata = {
@@ -23,6 +25,7 @@ export default function CryptoTaxKitPage() {
   const pay = preorderUrl();
   return (
     <main className="kit-page">
+      <JsonLd id="kit-product-jsonld" data={kitProductSchema({ preorderOpen: Boolean(pay) })} />
       <Link href="/">← Satoshis &amp; Rands</Link>
       <PageIntro eyebrow={`Pre-order / ${KIT.taxYear} tax year`}>
         <h1>Declare your crypto to SARS without guessing</h1>

@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/JsonLd";
+import { webApplicationSchema } from "@/lib/seo/schema";
 import { ToolArticleLinks } from "@/components/ToolArticleLinks";
 import type { Metadata } from "next";
 
@@ -19,6 +21,7 @@ export const metadata: Metadata = {
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <>
+      <JsonLd id="tool-webapp-jsonld" data={webApplicationSchema({ name: "Crypto Trader vs Investor Classifier", path: "/tax-tools/classifier", description: "Free five-question educational guide to capital versus revenue indicators for South African crypto holders. Not a SARS ruling and not tax advice." })} />
       {children}
       <ToolArticleLinks toolPath="/tax-tools/classifier" />
     </>

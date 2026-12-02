@@ -1,3 +1,4 @@
+import ChristmasTheme from '../components/ChristmasTheme';
 import type { Metadata } from "next";
 import { Bebas_Neue, Space_Mono, Nunito, Inter } from "next/font/google";
 import { PrivateAnalytics } from "@/components/PrivateAnalytics";
@@ -126,6 +127,7 @@ export default function RootLayout({
       className={`${bebasNeue.variable} ${spaceMono.variable} ${nunito.variable} ${inter.variable} h-full`}
     >
       <body className="min-h-full">
+        <ChristmasTheme />
         <JsonLd id="organization-jsonld" data={organizationJsonLd} />
         <JsonLd id="website-jsonld" data={websiteJsonLd} />
         <NdebeleStripe height={14} />

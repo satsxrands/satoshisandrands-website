@@ -332,3 +332,23 @@ body {
   .article-body .compare-table td::before { content: attr(data-label); display: block; font-size: 10px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
   .article-body .compare-table td:first-child { color: var(--gold); font-weight: 900; }
 }
+
+/* The December illustration is decorative and follows the existing wordmark. */
+@media screen {
+  body[data-christmas] .christmas-mark::after {
+    content: '';
+    display: inline-block;
+    width: 2.9rem;
+    height: 1.9rem;
+    flex: none;
+    vertical-align: middle;
+    background: url('/seasonal/christmas.svg') center / contain no-repeat;
+    pointer-events: none;
+  }
+
+  body[data-christmas] {
+    --stripe-gold: #d9ac64;
+    --stripe-red: #b95748;
+    --stripe-accent: #719985;
+  }
+}

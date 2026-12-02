@@ -33,6 +33,7 @@ export default function TopNav() {
     >
       <Link
         href="/"
+        className="christmas-mark"
         style={{
           display: "flex",
           alignItems: "center",

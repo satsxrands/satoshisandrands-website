@@ -61,7 +61,7 @@ export default function Home() {
   return (
     <div className="hv2">
       <nav className="hv2-nav" aria-label="Main">
-        <Link href="/" className="hv2-brand">
+        <Link href="/" className="hv2-brand christmas-mark">
           <Image src="/satslogo.png" alt="" width={40} height={40} priority />
           <span>Satoshis &amp; Rands</span>
         </Link>

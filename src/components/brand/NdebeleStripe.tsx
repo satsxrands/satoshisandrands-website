@@ -11,9 +11,9 @@ type Props = {
 
 export function NdebeleStripe({
   height = 14,
-  accent = "var(--gold)",
-  accent2 = "var(--red)",
-  accent3 = "var(--accent-orange, #E07A2C)",
+  accent = "var(--stripe-gold, var(--gold))",
+  accent2 = "var(--stripe-red, var(--red))",
+  accent3 = "var(--stripe-accent, var(--accent-orange, #E07A2C))",
 }: Props) {
   const reactId = useId();
   const patternId = `ndebele-stripe-${reactId.replace(/:/g, "")}`;

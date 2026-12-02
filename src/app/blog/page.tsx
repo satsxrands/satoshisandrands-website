@@ -5,6 +5,7 @@ import Image from "next/image";
 import { articles } from "@/content/blog/articles";
 import BlogFilter from "@/components/BlogFilter";
 import { InfoIcon } from "@/components/icons/LineIcons";
+import { FestiveLights } from "@/components/FestiveStrip";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://satoshisandrands.com/blog" },
@@ -25,6 +26,7 @@ export default function BlogIndex() {
     <div style={{ background: "var(--bg)", minHeight: "100vh", color: "var(--white)" }}>
       {/* Nav */}
       <nav style={{ position: "sticky", top: 0, zIndex: 100, height: "var(--topnav-h)", background: "rgba(13,13,13,0.97)", backdropFilter: "blur(12px)", borderBottom: "1px solid var(--border)", display: "flex", alignItems: "center", padding: "0 40px", justifyContent: "space-between" }}>
+        <FestiveLights />
         <Link href="/" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
           <Image src="/satslogo.png" alt="SatoshisAndRands" width={32} height={32} style={{ borderRadius: "50%" }} priority />
           <span className="home-brand-text" style={{ fontFamily: "var(--font-bebas), sans-serif", fontSize: 20, color: "var(--gold)", letterSpacing: "0.1em" }}>

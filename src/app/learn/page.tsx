@@ -7,6 +7,7 @@ import { useState } from "react";
 import { modules, getCategories, type Category } from "@/content/learn/modules";
 import { ModuleGrid } from "@/components/ModuleGrid";
 import { BookIcon } from "@/components/icons/LineIcons";
+import { FestiveLights } from "@/components/FestiveStrip";
 
 export default function LearnPage() {
   const [activeCategory, setActiveCategory] = useState<Category | "All">("All");
@@ -39,6 +40,7 @@ export default function LearnPage() {
           padding: "16px 0",
         }}
       >
+        <FestiveLights />
         <div
           style={{
             maxWidth: "1200px",

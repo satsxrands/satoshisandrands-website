@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { YEAR_RULES } from "@/lib/tax/estimate";
+import { FestiveLights } from "@/components/FestiveStrip";
 
 type Coin = { symbol: string; price: number };
 type Market = { coins: Coin[]; updatedAt: string };
@@ -27,7 +28,8 @@ export function HomeTicker() {
     return <span>{s}/ZAR<b>{c ? price(c.price) : "       "}</b></span>;
   };
   return (
-    <div className="hv2-ticker" aria-label="Market prices and the annual exclusion">
+    <div className="hv2-ticker relative" aria-label="Market prices and the annual exclusion">
+      <FestiveLights />
       {cell("BTC")}
       {cell("ETH")}
       <span className="hv2-ticker-src">

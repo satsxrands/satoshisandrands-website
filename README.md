@@ -2,20 +2,27 @@
 
 ![SatoshisAndRands](https://satoshisandrands.com/og-image.png)
 
-Educational platform helping South Africans understand cryptocurrency, blockchain technology, and tax obligations in a clear, accessible way.
+Free crypto tax tools and plain-English education for South Africans, built on SARS rules. Live at [satoshisandrands.com](https://satoshisandrands.com).
 
-**Live Site**: [satoshisandrands.com](https://satoshisandrands.com)
+- CGT calculator (SARS 2025/26 and 2026/27 brackets, investor and trader paths): https://satoshisandrands.com/tax-tools/cgt
+- Trader versus investor guide: https://satoshisandrands.com/tax-tools/classifier
+- CARF record checklist: https://satoshisandrands.com/tax-tools/carf
+- Crypto tax tools for South Africa compared: https://satoshisandrands.com/blog/crypto-tax-tools-south-africa-compared
+- SARS-ready crypto kit (ITR12 walkthrough and CGT spreadsheet), R299 pre-order, R499 after launch, delivered by 15 February 2027: https://satoshisandrands.com/crypto-tax-kit
+
+The site is education, not financial or tax advice. Consult a registered tax practitioner.
+
 **Social**: [@SatoshisAndRands](https://instagram.com/satoshisandrands) on Instagram & X
 
 ---
 
 ## Features
 
-- 📚 **Learn Hub** — Comprehensive glossary, guides, and educational modules
-- 🧮 **Tax Resources** — SARS-specific crypto tax information and calculations
-- 📊 **Market Data** — Real-time crypto prices and market insights
-- 🎨 **Accessible Design** — Dark-mode first, mobile-responsive, WCAG compliant
-- ⚡ **Fast** — Built with Next.js 16, deployed on Vercel Edge Network
+- **Learn Hub** — Comprehensive glossary, guides, and educational modules
+- **Tax Resources** — SARS-specific crypto tax information and calculations
+- **Market Data** — Real-time crypto prices and market insights
+- **Accessible Design** — Dark-mode first, mobile-responsive, WCAG compliant
+- **Fast** — Built with Next.js 16, deployed on Vercel Edge Network
 
 ---
 
@@ -133,11 +140,11 @@ We welcome contributions from the South African tech community! Here's how:
 5. **Open a Pull Request**
 
 ### Contribution Ideas
-- 📝 Improve educational content or glossary definitions
-- 🐛 Report bugs or suggest features
-- 🎨 Design improvements or accessibility fixes
-- 🧪 Add tests
-- 📚 Translate content for other African countries
+- Improve educational content or glossary definitions
+- Report bugs or suggest features
+- Design improvements or accessibility fixes
+- Add tests
+- Translate content for other African countries
 
 ### Code Style
 - Use **TypeScript** (no `any` types)
@@ -147,17 +154,13 @@ We welcome contributions from the South African tech community! Here's how:
 
 ---
 
-## Roadmap
+## Status
 
-- [x] MVP launch (Mar 2026)
-- [ ] Education Hub expansion (Jun 2026)
-- [ ] Mobile app (Oct 2026)
-- [ ] Monetization (Nov 2026)
-- [ ] Multi-language support
-- [ ] Interactive tax calculator
-- [ ] Community forum
+- [x] Launched March 2026
+- [x] Free CGT calculator, trader versus investor guide and CARF record checklist are live
+- [x] SARS-ready crypto kit open for pre-order
 
-See [Project Timeline](./TIMELINE.md) for detailed milestones.
+No further dated plans are published here.
 
 ---
 

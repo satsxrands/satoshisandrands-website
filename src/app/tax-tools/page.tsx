@@ -127,6 +127,7 @@ export default function TaxToolsIndex() {
         ))}
       </div>
       <Link className="kit-cta-card" href="/crypto-tax-kit">Filing your own ITR12 this year? The SARS-ready crypto kit takes you through it step by step. <span>See the kit →</span></Link>
+      <Link className="kit-cta-card" href="/blog/crypto-tax-tools-south-africa-compared">Not sure whether a free calculator is enough? See how the free tools, import software, a spreadsheet and a practitioner compare. <span>Read the comparison →</span></Link>
       <ToolArticleLinks toolPath="/tax-tools" />
     </div>
   );

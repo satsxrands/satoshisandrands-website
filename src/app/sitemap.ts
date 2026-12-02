@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { articles } from "@/content/blog/articles";
 import { modules } from "@/content/learn/modules";
+import { pageDate } from "@/lib/seo/page-dates";
 
 // lastModified has to mean something.
 //
@@ -47,16 +48,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/learn`, lastModified: newestModule, changeFrequency: "weekly", priority: 0.8 },
   ];
 
-  // Hand-written pages. No content file carries a date for them, so no date is
-  // asserted — deliberately, not by omission.
+  // Hand-written pages carry the date of the last commit that changed them
+  // (src/lib/seo/page-dates.ts).
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: base, changeFrequency: "weekly", priority: 1 },
-    { url: `${base}/tax-tools`, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${base}/crypto-tax-kit`, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${base}/tax-tools/cgt`, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${base}/tax-tools/classifier`, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${base}/tax-tools/carf`, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${base}/learn/glossary`, changeFrequency: "weekly", priority: 0.8 },
+    { url: base, lastModified: pageDate("/"), changeFrequency: "weekly", priority: 1 },
+    { url: `${base}/tax-tools`, lastModified: pageDate("/tax-tools"), changeFrequency: "monthly", priority: 0.9 },
+    { url: `${base}/crypto-tax-kit`, lastModified: pageDate("/crypto-tax-kit"), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${base}/tax-tools/cgt`, lastModified: pageDate("/tax-tools/cgt"), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${base}/tax-tools/classifier`, lastModified: pageDate("/tax-tools/classifier"), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${base}/tax-tools/carf`, lastModified: pageDate("/tax-tools/carf"), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${base}/learn/glossary`, lastModified: pageDate("/learn/glossary"), changeFrequency: "weekly", priority: 0.8 },
   ];
 
   const blogRoutes: MetadataRoute.Sitemap = articles.map((article) => ({
@@ -73,6 +74,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  const informationRoutes: MetadataRoute.Sitemap = ["about","contact","privacy","methodology","series/coffee-x-crypto"].map(path=>({url:`${base}/${path}`}));
+  const informationRoutes: MetadataRoute.Sitemap = ["about","contact","privacy","methodology","series/coffee-x-crypto"].map(path=>({url:`${base}/${path}`,lastModified:pageDate(`/${path}`)}));
   return [...informationRoutes,...staticRoutes, ...indexRoutes, ...liveRoutes, ...blogRoutes, ...learnRoutes];
 }

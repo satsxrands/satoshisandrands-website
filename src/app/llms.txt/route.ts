@@ -27,6 +27,8 @@ This file follows the llms.txt convention (https://llmstxt.org/). It points AI a
 - [CGT Calculator](${base}/tax-tools/cgt): Calculate capital gains tax on crypto using SARS 2026/27 brackets. Investor and trader paths.
 - [Trader vs Investor Classifier](${base}/tax-tools/classifier): 5-question educational guide to capital versus revenue indicators, not a SARS ruling.
 - [CARF Record Checklist](${base}/tax-tools/carf): Review record readiness and CARF reporting dates, not audit probability.
+- [Crypto tax tools for South Africa compared](${base}/blog/crypto-tax-tools-south-africa-compared): Free calculator, import software, spreadsheet or practitioner, with vendor prices checked on 2 December 2026.
+- [SARS-ready crypto kit](${base}/crypto-tax-kit): ITR12 walkthrough, trader or investor workbook and capital gains spreadsheet. Pre-order price and delivery date are on the page.
 
 ## Guides (blog)
 

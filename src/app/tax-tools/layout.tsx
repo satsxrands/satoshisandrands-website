@@ -15,7 +15,7 @@ export default function TaxToolsLayout({
       <div
         style={{
           position: "fixed",
-          top: "var(--topnav-h)",
+          top: "calc(var(--topnav-h) + var(--festive-strip-h, 0px))",
           left: 0,
           right: 0,
           bottom: 0,

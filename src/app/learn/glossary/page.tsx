@@ -4,6 +4,7 @@ import { PageIntro } from "@/components/brand/PageIntro";
 import { useState, useMemo, useEffect, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { FestiveLights } from "@/components/FestiveStrip";
 import {
   glossaryTerms,
   getCategories,
@@ -76,6 +77,7 @@ function GlossaryContent() {
           padding: "12px 0",
         }}
       >
+        <FestiveLights />
         <div
           style={{
             maxWidth: "1200px",

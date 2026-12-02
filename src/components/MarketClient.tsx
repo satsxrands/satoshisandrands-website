@@ -6,6 +6,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { BtcIcon, EthIcon, SolIcon, XrpIcon, BnbIcon } from "@/components/CoinIcons";
 import { InfoIcon } from "@/components/icons/LineIcons";
+import { FestiveLights } from "@/components/FestiveStrip";
 
 const COIN_ICONS: Record<string, React.ReactNode> = {
   BTC: <BtcIcon size={22} />,
@@ -111,6 +112,7 @@ export default function MarketClient({initialData}:{initialData:MarketData|null}
 
       {/* Nav */}
       <nav className="home-nav" style={{ position: "sticky", top: 0, zIndex: 100, height: "var(--topnav-h)", background: "rgba(13,13,13,0.97)", backdropFilter: "blur(12px)", borderBottom: "1px solid var(--border)", display: "flex", alignItems: "center", padding: "0 40px", justifyContent: "space-between" }}>
+        <FestiveLights />
         <Link href="/" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
           <Image src="/satslogo.png" alt="SatoshisAndRands" width={32} height={32} style={{ borderRadius: "50%" }} priority />
           <span className="home-brand-text" style={{ fontFamily: "var(--font-bebas), sans-serif", fontSize: 20, color: "var(--gold)", letterSpacing: "0.1em" }}>

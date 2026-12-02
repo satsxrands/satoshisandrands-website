@@ -352,3 +352,72 @@ body {
     --stripe-accent: #719985;
   }
 }
+
+/* December greeting strip and fairy lights. Hidden by default; shown only
+ * under body[data-christmas], which ChristmasTheme owns. */
+.festive-strip { display: none; }
+.festive-lights { display: none; }
+/* The fixed tax tools nav and shell move down by the strip's height. */
+body[data-christmas] { --festive-strip-h: 36px; }
+body[data-christmas] .festive-strip {
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  height: 36px;
+  padding: 0 1rem;
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: var(--font-nunito), 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  background: var(--bg);
+  color: #f4efe6;
+}
+body[data-christmas] .festive-strip-accent { font-style: italic; color: var(--gold); }
+body[data-christmas] .festive-strip-short { display: none; }
+/* z-index 0 and first in the header: above the page below, under the header's
+ * own later content and any menu. */
+body[data-christmas] .festive-lights {
+  display: block;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 30px;
+  z-index: 0;
+  pointer-events: none;
+  background: url('/seasonal/lights.svg') repeat-x 0 0 / 600px 30px;
+}
+@media (min-width: 768px) and (max-width: 959px) {
+  /* The long greeting needs about 830px at 14px; 13px and tighter padding keep it on one unclipped line from 768px. */
+  body[data-christmas] .festive-strip { padding: 0 0.5rem; font-size: 13px; }
+}
+@media (max-width: 767px) {
+  /* Keep the full greeting for screen readers; show the short one on narrow screens. */
+  body[data-christmas] .festive-strip-long {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  body[data-christmas] .festive-strip-short { display: inline; }
+}
+@media (max-width: 639px) {
+  body[data-christmas] { --festive-strip-h: 32px; }
+  body[data-christmas] .festive-strip { height: 32px; font-size: 13px; }
+}
+@media (max-width: 419px) {
+  body[data-christmas] .festive-strip { padding: 0 0.5rem; gap: 0.3rem; font-size: 12px; }
+}
+@media print {
+  .festive-strip,
+  .festive-lights,
+  body[data-christmas] .festive-strip,
+  body[data-christmas] .festive-lights { display: none; }
+  body[data-christmas] { --festive-strip-h: 0px; }
+}

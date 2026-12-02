@@ -11,6 +11,7 @@ import { ModuleOutline } from "@/components/ModuleOutline";
 import { LessonContent } from "@/components/LessonContent";
 import { RelatedModules } from "@/components/RelatedModules";
 import { JsonLd } from "@/components/JsonLd";
+import { FestiveLights } from "@/components/FestiveStrip";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -131,6 +132,7 @@ export default async function ModuleDetailPage({ params }: Props) {
           padding: "12px 0",
         }}
       >
+        <FestiveLights />
         <div
           style={{
             maxWidth: "1200px",

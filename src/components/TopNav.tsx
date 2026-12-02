@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { FestiveLights } from "@/components/FestiveStrip";
 
 const tools = [
   { label: "CGT Calculator", href: "/tax-tools/cgt" },
@@ -17,7 +18,8 @@ export default function TopNav() {
     <nav className="brand-app-nav"
       style={{
         position: "fixed",
-        top: 0,
+        // Below the December greeting strip while it shows; 0 otherwise.
+        top: "var(--festive-strip-h, 0px)",
         left: 0,
         right: 0,
         zIndex: 200,
@@ -31,6 +33,7 @@ export default function TopNav() {
         gap: 0,
       }}
     >
+      <FestiveLights />
       <Link
         href="/"
         className="christmas-mark"

@@ -357,12 +357,17 @@ body {
   }
 }
 
-/* December greeting strip and fairy lights. Hidden by default; shown only
- * under body[data-christmas], which ChristmasTheme owns. */
+/* Seasonal greeting strip and the band under the header. Hidden by default;
+ * shown only under body[data-christmas] (December, fairy lights) or
+ * body[data-new-year] (1 to 7 January, firework bursts), which ChristmasTheme owns. */
 .festive-strip { display: none; }
 .festive-lights { display: none; }
+.festive-strip-christmas,
+.festive-strip-newyear { display: none; }
 /* The fixed tax tools nav and shell move down by the strip's height. */
+body[data-new-year],
 body[data-christmas] { --festive-strip-h: 36px; }
+body[data-new-year] .festive-strip,
 body[data-christmas] .festive-strip {
   display: flex;
   position: relative;
@@ -380,10 +385,20 @@ body[data-christmas] .festive-strip {
   background: var(--bg);
   color: #f4efe6;
 }
+/* One greeting group per season, laid out like the strip itself. */
+body[data-christmas] .festive-strip-christmas,
+body[data-new-year] .festive-strip-newyear {
+  display: flex;
+  align-items: center;
+  gap: inherit;
+}
+body[data-new-year] .festive-strip-accent,
 body[data-christmas] .festive-strip-accent { font-style: italic; color: var(--gold); }
+body[data-new-year] .festive-strip-short,
 body[data-christmas] .festive-strip-short { display: none; }
 /* z-index 0 and first in the header: above the page below, under the header's
  * own later content and any menu. */
+body[data-new-year] .festive-lights,
 body[data-christmas] .festive-lights {
   display: block;
   position: absolute;
@@ -395,12 +410,18 @@ body[data-christmas] .festive-lights {
   pointer-events: none;
   background: url('/seasonal/lights.svg') repeat-x 0 0 / 600px 30px;
 }
+body[data-new-year] .festive-lights {
+  height: 34px;
+  background: url('/seasonal/newyear-bursts.svg') repeat-x 0 0 / 600px 34px;
+}
 @media (min-width: 768px) and (max-width: 959px) {
   /* The long greeting needs about 830px at 14px; 13px and tighter padding keep it on one unclipped line from 768px. */
+  body[data-new-year] .festive-strip,
   body[data-christmas] .festive-strip { padding: 0 0.5rem; font-size: 13px; }
 }
 @media (max-width: 767px) {
   /* Keep the full greeting for screen readers; show the short one on narrow screens. */
+  body[data-new-year] .festive-strip-long,
   body[data-christmas] .festive-strip-long {
     position: absolute;
     width: 1px;
@@ -409,19 +430,26 @@ body[data-christmas] .festive-lights {
     clip: rect(0 0 0 0);
     white-space: nowrap;
   }
+  body[data-new-year] .festive-strip-short,
   body[data-christmas] .festive-strip-short { display: inline; }
 }
 @media (max-width: 639px) {
+  body[data-new-year],
   body[data-christmas] { --festive-strip-h: 32px; }
+  body[data-new-year] .festive-strip,
   body[data-christmas] .festive-strip { height: 32px; font-size: 13px; }
 }
 @media (max-width: 419px) {
+  body[data-new-year] .festive-strip,
   body[data-christmas] .festive-strip { padding: 0 0.5rem; gap: 0.3rem; font-size: 12px; }
 }
 @media print {
   .festive-strip,
   .festive-lights,
+  body[data-new-year] .festive-strip,
+  body[data-new-year] .festive-lights,
   body[data-christmas] .festive-strip,
   body[data-christmas] .festive-lights { display: none; }
+  body[data-new-year],
   body[data-christmas] { --festive-strip-h: 0px; }
 }

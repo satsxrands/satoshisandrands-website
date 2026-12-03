@@ -63,11 +63,11 @@ test.describe('homepage, desktop', () => {
     expect(sb).toMatchObject({ x: 0, y: 0, width: 1440, height: 36 });
     await expect(strip).toContainText(LONG);
     await expect(strip).toContainText(ACCENT);
-    await expect(page.locator('.festive-strip-short')).toBeHidden();
+    await expect(page.locator('.festive-strip-christmas .festive-strip-short')).toBeHidden();
     expect(await noOverflow(page)).toBe(true);
     expect(await strip.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgb(13, 13, 13)');
     expect(await strip.evaluate((el) => getComputedStyle(el).color)).toBe('rgb(244, 239, 230)');
-    expect(await page.locator('.festive-strip-accent').evaluate((el) => getComputedStyle(el).color)).toBe('rgb(245, 166, 35)');
+    expect(await page.locator('.festive-strip-christmas .festive-strip-accent').evaluate((el) => getComputedStyle(el).color)).toBe('rgb(245, 166, 35)');
 
     // The nav moves down by the strip only; nothing changes height.
     const nb = await nav.boundingBox();
@@ -193,8 +193,8 @@ for (const width of [640, 768, 900]) {
         await open(page, true, route);
         await expect(page.locator('.festive-strip')).toBeVisible();
         expect(await noOverflow(page)).toBe(true);
-        if (width < 768) await expect(page.locator('.festive-strip-short')).toBeVisible();
-        else await expect(page.locator('.festive-strip-short')).toBeHidden();
+        if (width < 768) await expect(page.locator('.festive-strip-christmas .festive-strip-short')).toBeVisible();
+        else await expect(page.locator('.festive-strip-christmas .festive-strip-short')).toBeHidden();
         expect((await page.locator('.festive-strip').boundingBox()).height).toBe(36);
       }
     });
@@ -210,11 +210,11 @@ test.describe('phone', () => {
       const strip = page.locator('.festive-strip');
       await expect(strip).toBeVisible();
       expect((await strip.boundingBox()).height).toBe(32);
-      await expect(page.locator('.festive-strip-short')).toBeVisible();
-      await expect(page.locator('.festive-strip-short')).toHaveText(SHORT);
+      await expect(page.locator('.festive-strip-christmas .festive-strip-short')).toBeVisible();
+      await expect(page.locator('.festive-strip-christmas .festive-strip-short')).toHaveText(SHORT);
       await expect(strip).toContainText(ACCENT);
       // The long copy stays in the page for screen readers, clipped to 1px.
-      expect((await page.locator('.festive-strip-long').boundingBox()).width).toBeLessThanOrEqual(1);
+      expect((await page.locator('.festive-strip-christmas .festive-strip-long').boundingBox()).width).toBeLessThanOrEqual(1);
       expect(await noOverflow(page)).toBe(true);
     }
     await open(page, true, '/tax-tools/cgt');

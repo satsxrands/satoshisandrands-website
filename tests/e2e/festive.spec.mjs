@@ -256,11 +256,16 @@ test('First light switches at both Johannesburg midnights on an open page', asyn
   await page.goto(base, { waitUntil: 'domcontentloaded' });
   const body = page.locator('body');
   await expect(body).toHaveAttribute('data-christmas', '', { timeout: 30_000 });
+  const icon = page.locator('.christmas-icon:visible').first();
+  await icon.hover();
+  await expect(icon).toHaveAttribute('title', 'Merry Xmas');
+  expect(await icon.evaluate(el => el.matches(':hover') && el.closest('a')?.getAttribute('href') === '/')).toBe(true);
   await page.clock.pauseAt(new Date('2026-12-31T21:59:59Z'));
   await expect(body).not.toHaveAttribute('data-new-year', '');
 
   await page.clock.fastForward(1000);
   await expect(body).toHaveAttribute('data-new-year', '');
+  await expect(icon).toHaveCount(0);
   await expect(body).not.toHaveAttribute('data-christmas', '');
   const mark = page.locator('.christmas-mark').first();
   await expect.poll(() => mark.evaluate(el => getComputedStyle(el, '::after').backgroundImage))

@@ -334,20 +334,23 @@ body {
 }
 
 /* The December illustration is decorative and follows the existing wordmark. */
+.christmas-icon { display: none; }
+
 @media screen {
-  body:is([data-christmas], [data-new-year]) .christmas-mark::after {
-    content: '';
+  body[data-christmas] .christmas-mark > .christmas-icon,
+  body[data-new-year] .christmas-mark::after {
     display: inline-block;
     width: 2.9rem;
     height: 1.9rem;
     flex: none;
     vertical-align: middle;
     background: url('/seasonal/christmas.svg') center / contain no-repeat;
-    pointer-events: none;
   }
 
   body[data-new-year] .christmas-mark::after {
     background-image: url('/seasonal/first-light-2027.svg');
+    content: '';
+    pointer-events: none;
   }
 
   body[data-christmas] {

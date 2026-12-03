@@ -64,6 +64,7 @@ export default function Home() {
         <Link href="/" className="hv2-brand christmas-mark">
           <Image src="/satslogo.png" alt="" width={40} height={40} priority />
           <span>Satoshis &amp; Rands</span>
+          <span className="christmas-icon" aria-hidden="true" title="Merry Xmas" />
         </Link>
         <div className="hv2-links">
           <Link href="/tax-tools">Tax tools</Link>

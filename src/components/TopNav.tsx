@@ -62,6 +62,7 @@ export default function TopNav() {
         }}>
           SATOSHIS & RANDS
         </span>
+        <span className="christmas-icon" aria-hidden="true" title="Merry Xmas" />
       </Link>
 
       <div className="topnav-links" style={{ display: "flex", gap: 4, alignItems: "center", flex: 1 }}>

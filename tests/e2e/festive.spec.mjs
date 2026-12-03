@@ -24,6 +24,7 @@ async function open(page, on, route = '/') {
   await page.goto(`${base}${route}`, { waitUntil: 'networkidle' });
   // ChristmasTheme decides by the real date; the test sets the gate itself.
   await page.evaluate((v) => {
+    document.body.removeAttribute('data-new-year');
     if (v) document.body.setAttribute('data-christmas', '');
     else document.body.removeAttribute('data-christmas');
   }, on);
@@ -247,4 +248,27 @@ test.describe('phone, short screen', () => {
     expect(hit).toBe(true);
     await menu.getByRole('link', { name: 'Tax tools' }).click({ trial: true });
   });
+});
+
+
+test('First light switches at both Johannesburg midnights on an open page', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-12-31T21:55:00Z') });
+  await page.goto(base, { waitUntil: 'domcontentloaded' });
+  const body = page.locator('body');
+  await expect(body).toHaveAttribute('data-christmas', '', { timeout: 30_000 });
+  await page.clock.pauseAt(new Date('2026-12-31T21:59:59Z'));
+  await expect(body).not.toHaveAttribute('data-new-year', '');
+
+  await page.clock.fastForward(1000);
+  await expect(body).toHaveAttribute('data-new-year', '');
+  await expect(body).not.toHaveAttribute('data-christmas', '');
+  const mark = page.locator('.christmas-mark').first();
+  await expect.poll(() => mark.evaluate(el => getComputedStyle(el, '::after').backgroundImage))
+    .toContain('first-light-2027');
+
+  await page.clock.fastForward(7 * 24 * 60 * 60 * 1000 - 1);
+  await expect(body).toHaveAttribute('data-new-year', '');
+  await page.clock.fastForward(1);
+  await expect(body).not.toHaveAttribute('data-new-year', '');
+  await expect(body).not.toHaveAttribute('data-christmas', '');
 });

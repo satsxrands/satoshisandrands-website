@@ -335,7 +335,7 @@ body {
 
 /* The December illustration is decorative and follows the existing wordmark. */
 @media screen {
-  body[data-christmas] .christmas-mark::after {
+  body:is([data-christmas], [data-new-year]) .christmas-mark::after {
     content: '';
     display: inline-block;
     width: 2.9rem;
@@ -344,6 +344,10 @@ body {
     vertical-align: middle;
     background: url('/seasonal/christmas.svg') center / contain no-repeat;
     pointer-events: none;
+  }
+
+  body[data-new-year] .christmas-mark::after {
+    background-image: url('/seasonal/first-light-2027.svg');
   }
 
   body[data-christmas] {

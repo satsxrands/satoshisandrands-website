@@ -24,6 +24,8 @@ export const MAX_MAILS_PER_HOUR = 5;
 /** Error text can quote an address, a phone number, a message id or a key. None of it is mailed. */
 export function redact(text: string): string {
   return text
+    // A Prisma validation error prints the record it was saving, customer text included.
+    .replace(/(Invalid `[^`]*` invocation[^{]*)(?:\{[\s\S]*\}|\{[\s\S]*$)/, "$1{...}")
     .replace(/\b[a-z][a-z0-9+.-]*:\/\/[^\s/@]+@\S+/gi, "[url with login]")
     .replace(/(https?:\/\/[^\s?"'<>]+)\?[^\s"'<>]*/gi, "$1?[query]")
     .replace(/\bBearer\s+\S+/gi, "Bearer [token]")

@@ -60,6 +60,17 @@ test('code locations stay readable, but a message that looks like one does not s
   assert.ok(!s.mails[0].text.includes('someone@example.co.za'));
 });
 
+test('a database error never quotes the values it was saving', async () => {
+  const s = setup();
+  const message = 'Invalid `prisma.socialEvent.create()` invocation:\n\n{\n  data: {\n    inboundText: "my }name is Sam",\n    +   id: String\n  }\n}\n\nArgument `id` is missing.';
+  s.r.report(['save failed:', message]);
+  s.r.report([new Error(message.slice(0, 95))]);
+  await s.flush();
+  assert.equal(s.mails.length, 2);
+  assert.ok(!JSON.stringify(s.mails).includes('Sam'));
+  assert.match(s.mails[0].text, /socialEvent\.create[\s\S]*Argument `id` is missing/);
+});
+
 test('console.error still logs the same arguments, and a failing mail stays silent', async () => {
   const logged = [];
   const target = { error: (...a) => { logged.push(a); } };

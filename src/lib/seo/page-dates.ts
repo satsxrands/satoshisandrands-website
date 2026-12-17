@@ -12,6 +12,7 @@ export const PAGE_DATES: Record<string, string> = {
   "/about": "2026-11-28",
   "/contact": "2026-11-28",
   "/privacy": "2026-11-28",
+  "/terms": "2026-12-17",
   "/methodology": "2026-11-28",
   "/series/coffee-x-crypto": "2026-11-29",
 };

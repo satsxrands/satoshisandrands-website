@@ -74,6 +74,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  const informationRoutes: MetadataRoute.Sitemap = ["about","contact","privacy","methodology","series/coffee-x-crypto"].map(path=>({url:`${base}/${path}`,lastModified:pageDate(`/${path}`)}));
+  const informationRoutes: MetadataRoute.Sitemap = ["about","contact","privacy","terms","methodology","series/coffee-x-crypto"].map(path=>({url:`${base}/${path}`,lastModified:pageDate(`/${path}`)}));
   return [...informationRoutes,...staticRoutes, ...indexRoutes, ...liveRoutes, ...blogRoutes, ...learnRoutes];
 }
